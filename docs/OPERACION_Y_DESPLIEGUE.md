@@ -6,11 +6,11 @@ GitHub Actions valida el proyecto Angular y Netlify es la única ruta de publica
 
 | Rama o entorno | Propósito | Resultado esperado |
 | --- | --- | --- |
-| `feature/*` | Trabajar un cambio autocontenido desde `develop` | PR hacia `develop`; Deploy Preview opcional si Netlify está configurado. |
-| `develop` | Integrar y validar cambios | CI obligatorio en el PR; *branch deploy* de desarrollo si se habilita en Netlify. |
-| `main` | Código aprobado para producción | Solo promociones desde `develop`; Netlify publica los despliegues de esta rama cuando el sitio está conectado. |
+| `feature/*` | Trabajar un cambio autocontenido desde `develop` | PR hacia `develop`; Deploy Preview; los de contribuciones no confiables requieren aprobación. |
+| `develop` | Integrar y validar cambios | CI obligatorio en el PR y *branch deploy* de desarrollo separado. |
+| `main` | Código aprobado para producción | Promociones desde `develop`; Netlify publica automáticamente los despliegues de `main`. |
 
-Los nombres de las ramas describen el flujo esperado, no prueban que GitHub ya bloquee cada salto. Antes de dar por activa la protección, verificar en **Settings → Rules → Rulesets** que ambas ramas requieren PR y **Lint, Jest y build** desde GitHub Actions. Si se incorpora una comprobación de rama de origen para `main`, probar un PR válido desde `develop` y uno directo desde `feature/*` antes de exigirla. Mantener esa comprobación separada del CI de código.
+El [ruleset Portfolio · PR y CI](https://github.com/deivisaherreraj/portfolio/settings/rules/30121753) protege `develop` y `main`: exige PR y **Lint, Jest y build** desde GitHub Actions; impide borrado y *force push*. El origen `develop` para entrar a `main` es parte del flujo, pero este ruleset no comprueba la rama de origen. Para exigirla, probar un PR válido y otro directo desde `feature/*`, sin fusionar el de prueba. Mantener esa comprobación separada del CI de código.
 
 ## Cambios en el repositorio
 
@@ -39,15 +39,17 @@ La última comprobación es para shells POSIX; en Windows, confirmar que el arch
 
 ## Netlify
 
-Verificar en el proyecto existente, sin crear un duplicado:
+Proyecto: [`dherreraj-portfolio`](https://app.netlify.com/projects/dherreraj-portfolio/overview), conectado al repositorio `deivisaherreraj/portfolio`. El [sitio de producción](https://dherreraj-portfolio.netlify.app/) usa la URL estándar, sin dominio propio. El [primer deploy](https://app.netlify.com/projects/dherreraj-portfolio/deploys/6b292bd27087d91447000a97) publicó el commit `842e242` de `main` (PR #2), con CI en verde y portada servida por HTTPS.
+
+Verificar en este proyecto, sin crear un duplicado:
 
 1. **Repositorio:** `deivisaherreraj/portfolio`. La base del build es la raíz del repositorio.
-2. **Producción:** rama `main`. Configurar `develop` como rama de prueba solo si se necesita una URL persistente, y mantener los Deploy Previews fuera del dominio principal. Revisar los contextos antes de habilitar variables: no copiar secretos de producción a previews.
+2. **Producción:** rama `main`. `develop` es la única rama adicional seleccionada para *branch deploys*. Los Deploy Previews se generan en URLs separadas y los no confiables requieren aprobación. Confirmar el primer deploy de `develop` en **Deploys** antes de usarlo como referencia. Revisar los contextos antes de habilitar variables: no copiar secretos de producción a previews.
 3. **Build:** `netlify.toml` define `bun install --frozen-lockfile && bun run build --configuration production`. **Publish directory:** `dist/portfolio-frontend`. Confirmar el comando, Node.js y Bun en el log del primer build administrado. No sobrescribir el archivo con un comando distinto en el panel sin comprobar su efecto.
 4. **Dependencias:** `bun.lock` es la fuente de verdad. El comando explícito revalida el lockfile aun si la imagen de Netlify realiza una instalación previa. Revisar los logs de esa fase en una preview: si la detección del gestor resulta incompatible y el build no llega al comando, resolverlo en `develop` antes de publicar. No crear un segundo lockfile por accidente.
 5. **Rutas de SPA:** probar enlaces directos y recarga de rutas Angular. Si el hosting devuelve 404 para rutas válidas, verificar la configuración actual de reescrituras antes de agregar una regla de fallback. No usar esa regla para esconder archivos estáticos ausentes.
 
-Estas son las condiciones de configuración y verificación, no una confirmación de publicación. La fuente de verdad del estado desplegado es la ficha en **Deploys**, incluida su rama y revisión de Git.
+La configuración no prueba que se haya publicado el último commit: la fuente de verdad es la ficha en **Deploys**, con su contexto, rama, SHA y estado.
 
 ## Procedimiento de promoción
 
