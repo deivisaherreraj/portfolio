@@ -17,6 +17,7 @@ Los nombres de las ramas describen el flujo esperado, no prueban que GitHub ya b
 | Archivo | Decisión |
 | --- | --- |
 | `.github/workflows/ci-portfolio.yml` | Ejecutar el mismo trabajo de calidad en PR y push a ambas ramas. Las acciones externas se fijan a commits y el token solo puede leer el contenido. |
+| `netlify.toml` | Versionar comando y carpeta de publicación, instalar desde `bun.lock` sin modificarlo y alinear runtimes con CI. No configura el enlace Git, dominios ni secretos. |
 | `docs/OPERACION_Y_DESPLIEGUE.md` | Documentar ramas, Netlify, verificación de la publicación y recuperación. |
 | `README.md` | Enlazar esta guía y alinear los ejemplos con Bun y Jest. |
 
@@ -42,8 +43,8 @@ Verificar en el proyecto existente, sin crear un duplicado:
 
 1. **Repositorio:** `deivisaherreraj/portfolio`. La base del build es la raíz del repositorio.
 2. **Producción:** rama `main`. Configurar `develop` como rama de prueba solo si se necesita una URL persistente, y mantener los Deploy Previews fuera del dominio principal. Revisar los contextos antes de habilitar variables: no copiar secretos de producción a previews.
-3. **Build:** usar la compilación de producción, por ejemplo `bun run build --configuration production`. **Publish directory:** `dist/portfolio-frontend`. Alinear las versiones de Node.js y Bun con CI tras verificar los logs en Netlify.
-4. **Dependencias:** la fuente de verdad es el `bun.lock` versionado. Verificar en el log que Netlify usa el gestor previsto para este lockfile. Si no lo detecta, probar el comando explícito `bun install --frozen-lockfile && bun run build --configuration production` en un despliegue de prueba antes de modificar producción. No crear otro lockfile por accidente.
+3. **Build:** `netlify.toml` define `bun install --frozen-lockfile && bun run build --configuration production`. **Publish directory:** `dist/portfolio-frontend`. Confirmar el comando, Node.js y Bun en el log del primer build administrado. No sobrescribir el archivo con un comando distinto en el panel sin comprobar su efecto.
+4. **Dependencias:** `bun.lock` es la fuente de verdad. El comando explícito revalida el lockfile aun si la imagen de Netlify realiza una instalación previa. Revisar los logs de esa fase en una preview: si la detección del gestor resulta incompatible y el build no llega al comando, resolverlo en `develop` antes de publicar. No crear un segundo lockfile por accidente.
 5. **Rutas de SPA:** probar enlaces directos y recarga de rutas Angular. Si el hosting devuelve 404 para rutas válidas, verificar la configuración actual de reescrituras antes de agregar una regla de fallback. No usar esa regla para esconder archivos estáticos ausentes.
 
 Estas son las condiciones de configuración y verificación, no una confirmación de publicación. La fuente de verdad del estado desplegado es la ficha en **Deploys**, incluida su rama y revisión de Git.
