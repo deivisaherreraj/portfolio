@@ -6,11 +6,15 @@ GitHub Actions valida el proyecto Angular y Netlify es la única ruta de publica
 
 | Rama o entorno | Propósito | Resultado esperado |
 | --- | --- | --- |
-| `feature/*` | Trabajar un cambio autocontenido desde `develop` | PR hacia `develop`; Deploy Preview opcional si Netlify está configurado. |
-| `develop` | Integrar y validar cambios | CI obligatorio en el PR; *branch deploy* de desarrollo si se habilita en Netlify. |
-| `main` | Código aprobado para producción | Solo promociones desde `develop`; Netlify publica los despliegues de esta rama cuando el sitio está conectado. |
+| `feature/*` | Trabajar un cambio autocontenido desde `develop` | PR hacia `develop`; Deploy Preview; los de contribuciones no confiables requieren aprobación. |
+| `develop` | Integrar y validar cambios | CI obligatorio en el PR y *branch deploy* de desarrollo separado. |
+| `main` | Código aprobado para producción | Promociones desde `develop`; Netlify publica automáticamente los despliegues de `main`. |
 
-Los nombres de las ramas describen el flujo esperado, no prueban que GitHub ya bloquee cada salto. Antes de dar por activa la protección, verificar en **Settings → Rules → Rulesets** que ambas ramas requieren PR y **Lint, Jest y build** desde GitHub Actions. Si se incorpora una comprobación de rama de origen para `main`, probar un PR válido desde `develop` y uno directo desde `feature/*` antes de exigirla. Mantener esa comprobación separada del CI de código.
+El [ruleset Portfolio · PR y CI](https://github.com/deivisaherreraj/portfolio/settings/rules/30121753) protege `develop` y `main`: exige PR y **Lint, Jest y build** desde GitHub Actions; impide borrado y *force push*. El [ruleset de origen](https://github.com/deivisaherreraj/portfolio/settings/rules/30123259), separado del CI, exige **Origen de promoción** solo en `main`. Acepta `develop` del mismo repositorio y rechaza un PR directo desde una feature o una rama homónima de un fork.
+
+El [PR #5](https://github.com/deivisaherreraj/portfolio/pull/5) incorporó `.github/workflows/origen-promocion.yml` a `main`. La [política de Actions](https://github.com/deivisaherreraj/portfolio/settings/actions/rules/37431) permite `pull_request_target` solo en ese archivo; el workflow consulta metadatos desde la rama base, usa `permissions: {}` y no descarga ni ejecuta código del PR, ni usa secretos. No ampliar esa excepción. Evidencia: [PR directo rechazado](https://github.com/deivisaherreraj/portfolio/pull/6) y [PR válido desde develop](https://github.com/deivisaherreraj/portfolio/pull/7).
+
+Si no aparece el check en un PR válido, comprobar la rama base, el workflow y la política anterior; no saltarse el CI. Si se requiere desactivar temporalmente el control de origen por una incidencia, hacerlo solo con autorización y sin desactivar la protección base. Repetir ambos casos antes de restaurarlo.
 
 ## Cambios en el repositorio
 
@@ -39,22 +43,24 @@ La última comprobación es para shells POSIX; en Windows, confirmar que el arch
 
 ## Netlify
 
-Verificar en el proyecto existente, sin crear un duplicado:
+Proyecto: [`dherreraj-portfolio`](https://app.netlify.com/projects/dherreraj-portfolio/overview), conectado al repositorio `deivisaherreraj/portfolio`. El [sitio de producción](https://dherreraj-portfolio.netlify.app/) usa la URL estándar, sin dominio propio. El [primer deploy](https://app.netlify.com/projects/dherreraj-portfolio/deploys/6b292bd27087d91447000a97) publicó el commit `842e242` de `main` (PR #2), con CI en verde y portada servida por HTTPS.
+
+Verificar en este proyecto, sin crear un duplicado:
 
 1. **Repositorio:** `deivisaherreraj/portfolio`. La base del build es la raíz del repositorio.
-2. **Producción:** rama `main`. Configurar `develop` como rama de prueba solo si se necesita una URL persistente, y mantener los Deploy Previews fuera del dominio principal. Revisar los contextos antes de habilitar variables: no copiar secretos de producción a previews.
+2. **Producción:** rama `main`. `develop` es la única rama adicional seleccionada para *branch deploys*. Los Deploy Previews se generan en URLs separadas y los no confiables requieren aprobación. El [primer deploy de `develop`](https://app.netlify.com/projects/dherreraj-portfolio/deploys/6b292d059045b87c8b77fb6f) completó en `b92f8bd`; validar cada nuevo SHA en **Deploys**. La [URL de desarrollo](https://develop--dherreraj-portfolio.netlify.app/) está separada del sitio público de producción. Revisar los contextos antes de habilitar variables: no copiar secretos de producción a previews.
 3. **Build:** `netlify.toml` define `bun install --frozen-lockfile && bun run build --configuration production`. **Publish directory:** `dist/portfolio-frontend`. Confirmar el comando, Node.js y Bun en el log del primer build administrado. No sobrescribir el archivo con un comando distinto en el panel sin comprobar su efecto.
 4. **Dependencias:** `bun.lock` es la fuente de verdad. El comando explícito revalida el lockfile aun si la imagen de Netlify realiza una instalación previa. Revisar los logs de esa fase en una preview: si la detección del gestor resulta incompatible y el build no llega al comando, resolverlo en `develop` antes de publicar. No crear un segundo lockfile por accidente.
 5. **Rutas de SPA:** probar enlaces directos y recarga de rutas Angular. Si el hosting devuelve 404 para rutas válidas, verificar la configuración actual de reescrituras antes de agregar una regla de fallback. No usar esa regla para esconder archivos estáticos ausentes.
 
-Estas son las condiciones de configuración y verificación, no una confirmación de publicación. La fuente de verdad del estado desplegado es la ficha en **Deploys**, incluida su rama y revisión de Git.
+La configuración no prueba que se haya publicado el último commit: la fuente de verdad es la ficha en **Deploys**, con su contexto, rama, SHA y estado.
 
 ## Procedimiento de promoción
 
 1. Crear la feature desde `develop`. El PR debe indicar motivo, archivos afectados y prueba realizada.
 2. Esperar lint, Jest y build. Si existe Deploy Preview, comprobar portada, navegación móvil y la parte que cambió.
 3. Fusionar a `develop` y validar la integración en su contexto de prueba si está disponible.
-4. Abrir un PR de `develop` a `main`; revisar el diff completo y esperar los checks requeridos. Usar *merge commit* entre ramas permanentes para conservar ancestros y facilitar las promociones siguientes.
+4. Abrir un PR de `develop` a `main`; revisar el diff completo y esperar **Lint, Jest y build** y **Origen de promoción**. Usar *merge commit* entre ramas permanentes para conservar ancestros y facilitar las promociones siguientes.
 5. Confirmar en Netlify que el despliegue de producción usa el SHA fusionado y que está **Published**, no solo que terminó el build. Comprobar portada, una ruta directa, recursos estáticos y consola del navegador. Registrar el SHA y el enlace al deploy.
 
 ## Recuperación
