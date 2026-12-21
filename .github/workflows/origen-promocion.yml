@@ -5,18 +5,21 @@ on:
   pull_request_target:
     branches:
       - main
+      - develop
     types: [opened, reopened, synchronize, edited]
 
 permissions: {}
 
 jobs:
-  promotion-origin:
-    name: Origen de promoción
+  validate:
+    # Emitir un solo nombre de check: un job omitido puede reportar éxito.
+    name: ${{ github.base_ref == 'main' && 'Origen de promoción' || 'Nombre de rama de integración' }}
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
       # No descargar ni ejecutar código del PR: solo leer metadatos del evento.
       - name: Validar rama y repositorio de origen
+        if: github.base_ref == 'main'
         shell: sh
         env:
           BASE_REPO: ${{ github.event.pull_request.base.repo.full_name }}
@@ -27,4 +30,25 @@ jobs:
             exit 0
           fi
           echo "::error::Solo se permite promover desde develop del mismo repositorio."
+          exit 1
+
+      # Un fork puede proponer features; solo se verifica el nombre de la rama.
+      - name: Validar el nombre de la rama de origen
+        if: github.base_ref == 'develop'
+        shell: sh
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          export LC_ALL=C
+          case "$HEAD_REF" in
+            # Rechazar caracteres fuera del alfabeto permitido antes de usar grep.
+            *[!a-z0-9/.-]*)
+              ;;
+            *)
+              if printf '%s\n' "$HEAD_REF" | grep -Eq '^feature/[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+([.-][a-z0-9]+)*$'; then
+                exit 0
+              fi
+              ;;
+          esac
+          echo "::error::Usa feature/<area>/<tema> con dos slugs ASCII en minúsculas. Ejemplo: feature/ui/menu-movil."
           exit 1
