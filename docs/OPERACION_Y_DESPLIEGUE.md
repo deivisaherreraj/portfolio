@@ -6,7 +6,7 @@ GitHub Actions valida el proyecto Angular y Netlify es la única ruta de publica
 
 | Rama o entorno | Propósito | Resultado esperado |
 | --- | --- | --- |
-| `feature/*` | Trabajar un cambio autocontenido desde `develop` | PR hacia `develop`; Deploy Preview; los de contribuciones no confiables requieren aprobación. |
+| `feature/<área>/<tema>` | Trabajar un cambio autocontenido desde `develop` | PR hacia `develop`; Deploy Preview; los de contribuciones no confiables requieren aprobación. |
 | `develop` | Integrar y validar cambios | CI obligatorio en el PR y *branch deploy* de desarrollo separado. |
 | `main` | Código aprobado para producción | Promociones desde `develop`; Netlify publica automáticamente los despliegues de `main`. |
 
@@ -16,11 +16,30 @@ El [PR #5](https://github.com/deivisaherreraj/portfolio/pull/5) incorporó `.git
 
 Si no aparece el check en un PR válido, comprobar la rama base, el workflow y la política anterior; no saltarse el CI. Si se requiere desactivar temporalmente el control de origen por una incidencia, hacerlo solo con autorización y sin desactivar la protección base. Repetir ambos casos antes de restaurarlo.
 
+## Nombres de rama de integración
+
+El flujo es `feature/<área>/<tema> → develop → main`. Usar exactamente tres componentes separados por `/`: el prefijo `feature`, un área y un tema. El área y el tema solo llevan letras ASCII minúsculas o dígitos; pueden incluir guiones internos y el tema admite también puntos internos, por ejemplo para versiones. No usar separadores consecutivos, al principio o al final. Ejemplos válidos: `feature/ui/menu-movil`, `feature/ci/politica-de-ramas` y `feature/release/v1.2.0`. No se aceptan `feature/menu`, `feature/UI/menu` ni `feature/ui/menu/movil`.
+
+- **Integración a `develop`:** el check **Nombre de rama de integración** valida el nombre. Una rama bien nombrada de un fork es admisible; el CI y la aprobación de previews no confiables conservan su configuración.
+- **Promoción a `main`:** el check **Origen de promoción** mantiene su nombre y permite únicamente `develop` del mismo repositorio.
+- Se usa el mismo workflow de metadatos ya autorizado. El nombre del único job depende de la base del PR, para no publicar como aprobado un check omitido que pertenece a la otra rama. No se agrega checkout, acceso a secretos, comentarios ni cierre automático de PRs.
+
+**Si el nombre falla:** crear una rama válida desde el mismo commit (por ejemplo, `git switch -c feature/ui/menu-movil` y `git push -u origin feature/ui/menu-movil`), abrir un PR nuevo a `develop` y enlazar el anterior antes de cerrarlo, para preservar la conversación. Si falla la promoción a `main`, abrirla desde `develop` una vez integrado el cambio.
+
+### Activación y verificación del nuevo requisito
+
+1. En este PR, ejecutar `bun run scripts/test-branch-policy.mjs`. Comprueba los scripts reales de shell y la selección de base, incluyendo nombres inválidos y ramas homónimas de forks. El CI normal repite la prueba, pero no sustituye una ejecución de GitHub de `pull_request_target`: el workflow candidato todavía no está en la base.
+2. Cuando se autorice integrar, fusionar en `develop` sin cambiar el ruleset. Abrir dos PR de verificación hacia esa rama, uno con nombre válido y otro inválido. Confirmar en cada PR que **Nombre de rama de integración** aparece con su resultado correspondiente, publicado por GitHub Actions; no basta con ver el resultado de un run aislado.
+3. Solo después, si se autoriza, exigir el check exclusivamente en `develop`. Verificar que el PR inválido queda bloqueado y el válido puede fusionarse con CI en verde; si el check no aparece, no se puede seleccionar o no actúa como se espera, detenerse y no dejar el requisito activo. Cerrar los PR de verificación sin fusionarlos. Mantener el CI de ambas ramas y el requisito de origen de `main`.
+4. La eventual promoción del cambio a `main` se hace por separado vía `develop → main`. Si se necesita revertir el nuevo requisito, desactivar solo ese ruleset con autorización y conservar la protección anterior.
+
 ## Cambios en el repositorio
 
 | Archivo | Decisión |
 | --- | --- |
-| `.github/workflows/ci-portfolio.yml` | Ejecutar el mismo trabajo de calidad en PR y push a ambas ramas. Las acciones externas se fijan a commits y el token solo puede leer el contenido. |
+| `.github/workflows/ci-portfolio.yml` | Ejecutar calidad y la matriz de política en PR y push a ambas ramas. Las acciones externas se fijan a commits y el token solo puede leer el contenido. |
+| `.github/workflows/origen-promocion.yml` | Incorporar la validación de nombre para `develop` sin alterar el criterio de promoción a `main`. |
+| `scripts/test-branch-policy.mjs` | Probar el shell exacto de ambos validadores y su separación por rama base. |
 | `netlify.toml` | Versionar comando y carpeta de publicación, instalar desde `bun.lock` sin modificarlo y alinear runtimes con CI. No configura el enlace Git, dominios ni secretos. |
 | `docs/OPERACION_Y_DESPLIEGUE.md` | Documentar ramas, Netlify, verificación de la publicación y recuperación. |
 | `README.md` | Enlazar esta guía y alinear los ejemplos con Bun y Jest. |
