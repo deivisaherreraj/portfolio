@@ -21,4 +21,4 @@ El build genera el sitio en `dist/portfolio-frontend`. Las pruebas unitarias vig
 
 ## Ramas y publicación
 
-`feature/* → develop → main`. Abrir los PR de trabajo hacia `develop`; `main` es la rama de producción para Netlify. Para configurar Netlify, comprobar el SHA publicado o recuperar un despliegue, consultar la [guía de operación y despliegue](docs/OPERACION_Y_DESPLIEGUE.md).
+`feature/<área>/<tema> → develop → main`. Abrir los PR de trabajo hacia `develop`; `main` es la rama de producción para Netlify. Para configurar Netlify, comprobar el SHA publicado o recuperar un despliegue, consultar la [guía de operación y despliegue](docs/OPERACION_Y_DESPLIEGUE.md).

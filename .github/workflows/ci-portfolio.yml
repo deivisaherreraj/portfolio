@@ -37,6 +37,9 @@ jobs:
       - name: Instalar dependencias fijadas
         run: bun install --frozen-lockfile
 
+      - name: Verificar la política de ramas
+        run: bun run scripts/test-branch-policy.mjs
+
       - name: Ejecutar ESLint
         run: bun run lint
 
