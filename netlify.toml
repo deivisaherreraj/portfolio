@@ -1,0 +1,10 @@
+[build]
+  # El lockfile versionado es bun.lock; instalar explícitamente sin modificarlo.
+  command = "bun install --frozen-lockfile && bun run build --configuration production"
+  publish = "dist/portfolio-frontend"
+
+[build.environment]
+  # Mantener las versiones alineadas con CI · Portfolio.
+  NODE_VERSION = "22"
+  BUN_VERSION = "1.5.0"
+  BUN_FLAGS = "--frozen-lockfile"

@@ -1,0 +1,64 @@
+# Operación y despliegue del Portfolio
+
+## Decisión
+
+GitHub Actions valida el proyecto Angular y Netlify es la única ruta de publicación. El CI no usa credenciales de Netlify ni publica archivos: una comprobación aprobada significa que el código pasó lint, pruebas y compilación, no que el sitio ya esté publicado.
+
+| Rama o entorno | Propósito | Resultado esperado |
+| --- | --- | --- |
+| `feature/*` | Trabajar un cambio autocontenido desde `develop` | PR hacia `develop`; Deploy Preview opcional si Netlify está configurado. |
+| `develop` | Integrar y validar cambios | CI obligatorio en el PR; *branch deploy* de desarrollo si se habilita en Netlify. |
+| `main` | Código aprobado para producción | Solo promociones desde `develop`; Netlify publica los despliegues de esta rama cuando el sitio está conectado. |
+
+Los nombres de las ramas describen el flujo esperado, no prueban que GitHub ya bloquee cada salto. Antes de dar por activa la protección, verificar en **Settings → Rules → Rulesets** que ambas ramas requieren PR y **Lint, Jest y build** desde GitHub Actions. Si se incorpora una comprobación de rama de origen para `main`, probar un PR válido desde `develop` y uno directo desde `feature/*` antes de exigirla. Mantener esa comprobación separada del CI de código.
+
+## Cambios en el repositorio
+
+| Archivo | Decisión |
+| --- | --- |
+| `.github/workflows/ci-portfolio.yml` | Ejecutar el mismo trabajo de calidad en PR y push a ambas ramas. Las acciones externas se fijan a commits y el token solo puede leer el contenido. |
+| `netlify.toml` | Versionar comando y carpeta de publicación, instalar desde `bun.lock` sin modificarlo y alinear runtimes con CI. No configura el enlace Git, dominios ni secretos. |
+| `docs/OPERACION_Y_DESPLIEGUE.md` | Documentar ramas, Netlify, verificación de la publicación y recuperación. |
+| `README.md` | Enlazar esta guía y alinear los ejemplos con Bun y Jest. |
+
+Se conservan `package.json`, `bun.lock`, `angular.json`, rutas, configuración de Jest y código de la aplicación. Angular 16.2 es una versión fuera de soporte; la actualización de Angular y la alineación de runtimes deben tratarse en un cambio separado. No interpretar el resultado de CI como compatibilidad respaldada por el proveedor.
+
+## Comprobaciones reproducibles
+
+Desde la raíz del repositorio, usar Node.js 22 y Bun 1.5.0 como en CI:
+
+```sh
+bun install --frozen-lockfile
+bun run lint
+bun run test --ci --runInBand
+bun run build --configuration production
+test -s dist/portfolio-frontend/index.html
+```
+
+La última comprobación es para shells POSIX; en Windows, confirmar que el archivo existe y no está vacío. El build de producción usa `angular.json` como fuente de la ubicación de los artefactos.
+
+## Netlify
+
+Verificar en el proyecto existente, sin crear un duplicado:
+
+1. **Repositorio:** `deivisaherreraj/portfolio`. La base del build es la raíz del repositorio.
+2. **Producción:** rama `main`. Configurar `develop` como rama de prueba solo si se necesita una URL persistente, y mantener los Deploy Previews fuera del dominio principal. Revisar los contextos antes de habilitar variables: no copiar secretos de producción a previews.
+3. **Build:** `netlify.toml` define `bun install --frozen-lockfile && bun run build --configuration production`. **Publish directory:** `dist/portfolio-frontend`. Confirmar el comando, Node.js y Bun en el log del primer build administrado. No sobrescribir el archivo con un comando distinto en el panel sin comprobar su efecto.
+4. **Dependencias:** `bun.lock` es la fuente de verdad. El comando explícito revalida el lockfile aun si la imagen de Netlify realiza una instalación previa. Revisar los logs de esa fase en una preview: si la detección del gestor resulta incompatible y el build no llega al comando, resolverlo en `develop` antes de publicar. No crear un segundo lockfile por accidente.
+5. **Rutas de SPA:** probar enlaces directos y recarga de rutas Angular. Si el hosting devuelve 404 para rutas válidas, verificar la configuración actual de reescrituras antes de agregar una regla de fallback. No usar esa regla para esconder archivos estáticos ausentes.
+
+Estas son las condiciones de configuración y verificación, no una confirmación de publicación. La fuente de verdad del estado desplegado es la ficha en **Deploys**, incluida su rama y revisión de Git.
+
+## Procedimiento de promoción
+
+1. Crear la feature desde `develop`. El PR debe indicar motivo, archivos afectados y prueba realizada.
+2. Esperar lint, Jest y build. Si existe Deploy Preview, comprobar portada, navegación móvil y la parte que cambió.
+3. Fusionar a `develop` y validar la integración en su contexto de prueba si está disponible.
+4. Abrir un PR de `develop` a `main`; revisar el diff completo y esperar los checks requeridos. Usar *merge commit* entre ramas permanentes para conservar ancestros y facilitar las promociones siguientes.
+5. Confirmar en Netlify que el despliegue de producción usa el SHA fusionado y que está **Published**, no solo que terminó el build. Comprobar portada, una ruta directa, recursos estáticos y consola del navegador. Registrar el SHA y el enlace al deploy.
+
+## Recuperación
+
+Si el sitio público falla, identificar el último despliegue sano del mismo sitio y usar **Publish deploy** en ese despliegue, cuando esté disponible y autorizado. Verificar la versión restaurada y las pruebas de humo. Si la publicación automática sigue activa, el siguiente deploy de Git puede sobrescribir la reversión: coordinar cualquier bloqueo temporal de publicación y revertir el cambio por PR, sin *force push*. Si solo falla CI o una preview, no tocar el deploy sano de producción.
+
+Referencias: [Deploys y ramas](https://docs.netlify.com/deploy/deploy-overview/), [dependencias del build](https://docs.netlify.com/build/configure-builds/manage-dependencies/) y [recuperación de despliegues](https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/).
