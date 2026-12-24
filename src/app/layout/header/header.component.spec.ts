@@ -4,6 +4,8 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterTestingModule } from '@angular/router/testing';
 import { TranslateService } from '@ngx-translate/core';
 
+import { ThemeService } from '@appcore/services/theme.service';
+
 import { HeaderComponent } from './header.component';
 
 @Pipe({ name: 'translate' })
@@ -53,16 +55,16 @@ describe('HeaderComponent', () => {
     expect(menuButton?.getAttribute('aria-expanded')).toBe('false');
   });
 
-  it('should toggle the theme and persist the next mode', () => {
-    const emitSpy = jest.spyOn(component.themeToggled, 'emit');
+  it('should toggle the theme through the shared theme service and persist the next mode', () => {
+    const themeService = TestBed.inject(ThemeService);
 
     component.toggleTheme();
+    fixture.detectChanges();
 
-    expect(component.theme).toBe('light');
-    expect(component.isDark).toBe(false);
+    expect(themeService.theme()).toBe('light');
+    expect(component.isDark()).toBe(false);
     expect(localStorage.getItem('theme')).toBe('light');
     expect(document.documentElement.classList.contains('dark')).toBe(false);
-    expect(emitSpy).toHaveBeenCalled();
   });
 
   it('should switch the active language and call the translate service', () => {

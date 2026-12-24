@@ -106,6 +106,7 @@
   },
   "Footer": {
     "Copyright": "All rights reserved.",
-    "Text": "Made with ❤️ and a lot of coffee"
+    "Text": "Made with ❤️ and a lot of coffee",
+    "ScrollToTop": "Scroll to top"
   }
 }

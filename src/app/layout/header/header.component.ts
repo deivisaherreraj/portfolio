@@ -1,9 +1,9 @@
-import { Component, Input, Output, EventEmitter, OnInit, HostListener, Inject } from '@angular/core';
+import { Component, OnInit, HostListener, inject } from '@angular/core';
 import { trigger, transition, style, animate } from '@angular/animations';
 import { TranslateService } from '@ngx-translate/core';
-import { DOCUMENT } from '@angular/common';
 
-import { Language, Theme } from '@appcore/type/utils.type';
+import { Language } from '@appcore/type/utils.type';
+import { ThemeService } from '@appcore/services/theme.service';
 import { navLinks } from '@appcore/data/nav-links';
 import { NavLinks } from './models/nav-links.interface';
 
@@ -24,14 +24,13 @@ import { NavLinks } from './models/nav-links.interface';
   ],
 })
 export class HeaderComponent implements OnInit {
-  // @Input() recibe datos del componente padre
-  @Input() theme: Theme = 'dark';
-  // @Output() emite un evento al componente padre cuando el tema cambia
-  @Output() themeToggled = new EventEmitter<void>();
+  private readonly themeService = inject(ThemeService);
+
+  /** Theme state comes from the shared ThemeService (single source of truth). */
+  readonly isDark = this.themeService.isDark;
 
   isScrolled = false;
-  isMenuOpen = false;  
-  isDark = true;
+  isMenuOpen = false;
 
   /** Idioma actual */
   language: Language = 'es';
@@ -39,16 +38,9 @@ export class HeaderComponent implements OnInit {
   /** Enlaces (ahora con keys de i18n para usar {{ key | translate }}) */
   navLinks: NavLinks[] = navLinks;
 
-  constructor(
-    readonly translate: TranslateService,
-    @Inject(DOCUMENT) private document: Document
-  ) { }
+  constructor(readonly translate: TranslateService) { }
 
   ngOnInit(): void {
-    // Sincroniza estado inicial desde @Input() y/o localStorage
-    const savedTheme = (localStorage.getItem('theme') as Theme) || this.theme;
-    this.setTheme(savedTheme);
-
     const savedLang = (localStorage.getItem('lang') as Language) || (this.translate.currentLang as Language) || 'es';
     this.useLanguage(savedLang);
   }
@@ -69,24 +61,8 @@ export class HeaderComponent implements OnInit {
     this.isMenuOpen = false;
   }
 
-  // Emite el evento para que el padre cambie el tema
   toggleTheme(): void {
-    const next: Theme = this.isDark ? 'light' : 'dark';
-    this.setTheme(next);
-    this.themeToggled.emit();
-  }
-
-  setTheme(t: Theme) {
-    this.theme = t;
-    this.isDark = t === 'dark';
-
-    const root = this.document.documentElement.classList;
-    if (this.isDark) {
-      root.add('dark');
-    } else {
-      root.remove('dark');
-    }
-    localStorage.setItem('theme', t);
+    this.themeService.toggle();
   }
 
   toggleLanguage(): void {
