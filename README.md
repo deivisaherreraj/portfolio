@@ -25,7 +25,7 @@ El build genera el sitio en `dist/portfolio-frontend`. Las pruebas unitarias vig
 
 ## Formulario de contacto (EmailJS)
 
-El formulario de contacto envía los mensajes con la API REST de [EmailJS](https://www.emailjs.com). Mientras no esté configurado, al enviarlo se muestra un mensaje de error y no se envía nada.
+El formulario de contacto envía los mensajes con la API REST de [EmailJS](https://www.emailjs.com). Los archivos de entorno traen identificadores de prueba (`service_mock`, `template_mock`, `mock_public_key`); EmailJS los rechaza, así que el formulario muestra su mensaje de error hasta configurar los reales.
 
 1. En el panel de EmailJS, crear un servicio de correo y una plantilla.
 2. En la plantilla, usar las variables `{{from_name}}`, `{{reply_to}}`, `{{subject}}` y `{{message}}`.
