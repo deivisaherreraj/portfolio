@@ -4,6 +4,7 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterTestingModule } from '@angular/router/testing';
 
 import { PortfolioComponent } from './portfolio.component';
+import { ProjectStatusBadgeComponent } from './components/project-status-badge/project-status-badge.component';
 
 @Pipe({ name: 'translate' })
 class TranslatePipeStub implements PipeTransform {
@@ -19,7 +20,7 @@ describe('PortfolioComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [NoopAnimationsModule, RouterTestingModule],
-      declarations: [PortfolioComponent, TranslatePipeStub]
+      declarations: [PortfolioComponent, ProjectStatusBadgeComponent, TranslatePipeStub]
     }).compileComponents();
 
     fixture = TestBed.createComponent(PortfolioComponent);
@@ -33,6 +34,28 @@ describe('PortfolioComponent', () => {
     expect(component).toBeTruthy();
     expect(compiled.textContent).toContain('FeaturedProjects.Title');
     expect(compiled.textContent).toContain('FeaturedProjects.ViewMore');
+  });
+
+  it('should give every icon-only external project link an accessible name', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const externalLinks = Array.from(compiled.querySelectorAll('a[target="_blank"]'));
+
+    expect(externalLinks.length).toBeGreaterThan(0);
+    externalLinks.forEach((link) => {
+      expect(link.getAttribute('aria-label')).toBeTruthy();
+    });
+  });
+
+  it('should show a status badge on every featured project card', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(compiled.querySelectorAll('app-project-status-badge')).toHaveLength(3);
+  });
+
+  it('should apply the filter before taking the first three projects like design A', () => {
+    component.setFilter('Mobile');
+
+    expect(component.filteredProjects().map((p) => p.id)).toEqual(['4']);
   });
 
   it('should render only the first three projects for the featured grid', () => {

@@ -9,7 +9,7 @@ import { trigger, transition, style, animate } from '@angular/animations';
   styleUrls: ['./page-error.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   animations: [
-    // Contenedor principal: emula initial {opacity:0, y:20} → animate {opacity:1, y:0} (0.8s)
+    // Container: fade in and slide up (0.8s)
     trigger('fadeSlideIn', [
       transition(':enter', [
         style({ opacity: 0, transform: 'translateY(20px)' }),
@@ -17,7 +17,7 @@ import { trigger, transition, style, animate } from '@angular/animations';
       ]),
     ]),
 
-    // Bloque del código de error: emula scale 0.8 → 1 con delay 0.2s y 0.5s de duración
+    // Error code: scale 0.8 to 1 after 0.2s (0.5s)
     trigger('scaleIn', [
       transition(':enter', [
         style({ opacity: 0, transform: 'scale(0.8)' }),
@@ -25,7 +25,7 @@ import { trigger, transition, style, animate } from '@angular/animations';
       ]),
     ]),
 
-    // Título: delay 0.4s, duración 0.5s
+    // Title: 0.4s delay, 0.5s duration
     trigger('fadeInTitle', [
       transition(':enter', [
         style({ opacity: 0 }),
@@ -33,7 +33,7 @@ import { trigger, transition, style, animate } from '@angular/animations';
       ]),
     ]),
 
-    // Mensaje: delay 0.6s, duración 0.5s
+    // Message: 0.6s delay, 0.5s duration
     trigger('fadeInMsg', [
       transition(':enter', [
         style({ opacity: 0 }),
@@ -41,7 +41,7 @@ import { trigger, transition, style, animate } from '@angular/animations';
       ]),
     ]),
 
-    // Botones: delay 0.8s, duración 0.5s
+    // Actions: 0.8s delay, 0.5s duration
     trigger('fadeInActions', [
       transition(':enter', [
         style({ opacity: 0 }),
@@ -51,20 +51,20 @@ import { trigger, transition, style, animate } from '@angular/animations';
   ],
 })
 export class PageErrorComponent {
-  /** Código de error mostrado en grande (por defecto "404"). */
+  /** Error code displayed in large type (defaults to "404"). */
   @Input() errorCode = '404';
 
-  /** Título del error. */
-  @Input() title = 'Página No Encontrada';
+  /** i18n key of the error title. */
+  @Input() titleKey = 'PageError.Title';
 
-  /** Mensaje descriptivo del error. */
-  @Input() message = 'Lo sentimos, la página que buscas no existe o ha sido movida.';
+  /** i18n key of the error message. */
+  @Input() messageKey = 'PageError.Message';
 
-  /** Mostrar botón de volver (history.back). */
+  /** Show the "go back" action (history.back). */
   @Input() showBackButton = true;
 
   constructor(
-    private router: Router, 
+    private router: Router,
     private location: Location
   ) {}
 
