@@ -1,3 +1,17 @@
+const colors = require('tailwindcss/colors');
+
+/**
+ * Brand palette taken from Magic Patterns design A.
+ * `extend` keeps every default Tailwind color (zinc, gray, green, amber, ...)
+ * so the colors already used across the templates keep rendering the same.
+ */
+const brandColors = {
+  // Accent: buttons, links, active states and focus rings.
+  primary: colors.blue,
+  // Gradient partner of primary (logo, headings, error code).
+  secondary: colors.purple,
+};
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
@@ -5,7 +19,8 @@ module.exports = {
   ],
   darkMode: 'class',
   theme: {
-    extend: {      
+    extend: {
+      colors: brandColors,
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out forwards',
         'slide-up': 'slideUp 0.5s ease-in-out forwards',
