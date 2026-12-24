@@ -100,6 +100,7 @@
     "Title": "¡Hablemos!",
     "Description": "¿Tienes un proyecto en mente o simplemente quieres saludarme? No dudes en contactarme. Siempre estoy abierto a conversar sobre nuevos proyectos, ideas creativas u oportunidades para formar parte de tu visión.",        
     "SuccessMessage": "¡Mensaje enviado! Gracias por tu mensaje. Te responderé pronto.",
+    "ErrorMessage": "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme directamente por correo.",
     "Information":  {
       "Title": "Información de Contacto",
       "LabelEmail": "E-mail",

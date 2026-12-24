@@ -100,6 +100,7 @@
     "Title": "Let's talk!",
     "Description": "Do you have a project in mind or just want to say hello? Don't hesitate to contact me. I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.",
     "SuccessMessage": "Message sent! Thank you for your message. I'll get back to you soon.",
+    "ErrorMessage": "The message could not be sent. Please try again or email me directly.",
     "Information": {
       "Title": "Contact Information",
       "LabelEmail": "E-mail",

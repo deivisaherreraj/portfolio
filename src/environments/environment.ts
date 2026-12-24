@@ -5,7 +5,13 @@
 export const environment = {
   production: false,
   pathConfig: './assets/config',
-  appConfig: 'dev'  
+  appConfig: 'dev',
+  // EmailJS public identifiers for the contact form (https://dashboard.emailjs.com).
+  emailJs: {
+    serviceId: '',
+    templateId: '',
+    publicKey: ''
+  }
 };
 
 /*

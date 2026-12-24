@@ -137,7 +137,12 @@
             </svg>
           </button>
 
-          <div *ngIf="submitMessage" class="mt-4 p-4 text-green-700 bg-green-100 rounded-lg text-sm animate-fade-in">
+          <div *ngIf="submitStatus === 'success'" role="status"
+            class="mt-4 p-4 text-green-700 bg-green-100 rounded-lg text-sm animate-fade-in">
+            {{ submitMessage }}
+          </div>
+          <div *ngIf="submitStatus === 'error'" role="alert"
+            class="mt-4 p-4 text-red-700 bg-red-100 rounded-lg text-sm animate-fade-in">
             {{ submitMessage }}
           </div>
         </form>
