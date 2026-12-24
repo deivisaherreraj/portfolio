@@ -94,7 +94,24 @@
   },
   "ProfessionalExperience": {
     "Title": "Professional Experience",
-    "DownloadCV": "Download Full CV"
+    "DownloadCV": "Download Full CV",
+    "Items": {
+      "Experience1": {
+        "Role": "Senior Software Engineer",
+        "Period": "2020 - Present",
+        "Description": "Led development of an enterprise SaaS platform, managing a team of 6 engineers. Implemented a microservices architecture that improved system reliability by 40% and reduced deployment time by 60%."
+      },
+      "Experience2": {
+        "Role": "Full Stack Developer",
+        "Period": "2017 - 2020",
+        "Description": "Developed responsive web applications for clients in the finance and healthcare sectors. Created a patient management system that streamlined operations for 12 medical facilities."
+      },
+      "Experience3": {
+        "Role": "Frontend Developer",
+        "Period": "2015 - 2017",
+        "Description": "Designed and implemented user interfaces for e-commerce and marketing websites. Collaborated with UX designers to create intuitive, accessible web experiences."
+      }
+    }
   },
   "Contact": {
     "Title": "Let's talk!",
