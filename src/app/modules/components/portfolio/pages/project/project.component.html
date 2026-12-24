@@ -76,13 +76,13 @@
                             <div class="flex gap-3">
                                 <a *ngIf="project.githubLink" [href]="project.githubLink" target="_blank"
                                     rel="noopener noreferrer" class="text-zinc-400 hover:text-white transition-colors"
-                                    aria-label="View source code">
+                                    [attr.aria-label]="'FeaturedProjects.Details.SourceCode' | translate">
                                     <i class="bi bi-github text-lg leading-none"></i>
                                 </a>
 
                                 <a *ngIf="project.liveLink" [href]="project.liveLink" target="_blank"
                                     rel="noopener noreferrer" class="text-zinc-400 hover:text-white transition-colors"
-                                    aria-label="View live demo">
+                                    [attr.aria-label]="'FeaturedProjects.Details.LiveDemo' | translate">
                                     <i class="bi bi-box-arrow-up-right text-lg leading-none"></i>
                                 </a>
                             </div>

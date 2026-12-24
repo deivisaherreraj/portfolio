@@ -49,6 +49,26 @@ describe('ContactComponent', () => {
     expect(compiled.textContent).toContain('Contact.Labels.Send');
   });
 
+  it('should associate every label with its form control through the for attribute', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const labels = Array.from(compiled.querySelectorAll('form label')) as HTMLLabelElement[];
+
+    expect(labels.map((label) => label.htmlFor)).toEqual(['name', 'email', 'subject', 'message']);
+    labels.forEach((label) => {
+      expect(compiled.querySelector(`#${label.htmlFor}`)).not.toBeNull();
+    });
+  });
+
+  it('should give every icon-only social link an accessible name', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const socialLinks = Array.from(compiled.querySelectorAll('[data-testid="social-links"] a'));
+
+    expect(socialLinks.length).toBeGreaterThan(0);
+    socialLinks.forEach((link) => {
+      expect(link.getAttribute('aria-label')).toBeTruthy();
+    });
+  });
+
   it('should reset the form and clear the success message after submit completes', () => {
     const form = { resetForm: jest.fn() } as unknown as NgForm;
 

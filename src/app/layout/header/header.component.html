@@ -136,9 +136,10 @@
         </span>
       </button>
 
-      <button (click)="toggleMenu()"
+      <button type="button" (click)="toggleMenu()" data-testid="menu-toggle"
         class="p-2 rounded-md hover:bg-zinc-400 dark:hover:bg-dark-100 transition-colors"
-        aria-label="'Header.NavLinks.SwitchTo.ToggleMenu' | translate">
+        [attr.aria-label]="'Header.NavLinks.SwitchTo.ToggleMenu' | translate"
+        [attr.aria-expanded]="isMenuOpen">
         <svg *ngIf="!isMenuOpen" xmlns="http://www.w3.org/2000/svg" width="24"
           height="24" viewBox="0 0 24 24"
           fill="none" stroke="currentColor" stroke-width="2"

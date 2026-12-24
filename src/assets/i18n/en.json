@@ -3,7 +3,7 @@
     "PageTitle": "DherreraDev by Deivis Herrera | Full-Stack Web & Mobile App Development",
     "PageSubTitle": "Hello 👋 my name is Deivis Herrera | @dherreradev"
   },
-  "Greeting": "Hello 👋, I'm a",
+  "Greeting": "Hello 👋, I'm",
   "Name": "Herrera, Deivis",
   "JobTitle": "Systems Engineer",
   "HomeTitle": "Senior Software Engineer",
@@ -38,9 +38,9 @@
     "FullStackTitle": "Full-Stack Development",
     "FullStackDescription": "Building comprehensive solutions with modern technologies and best practices.",
     "TechnicalLeadershipTitle": "Technical Leadership",
-    "TechnicalLeadershipDescription": "Guiding development teams to deliver high-quality software to time.",
+    "TechnicalLeadershipDescription": "Guiding development teams to deliver high-quality software on time.",
     "OptimizationTitle": "Optimization",
-    "OptimizationDescription": "Improved performance and user experience."
+    "OptimizationDescription": "Improving performance and user experience."
   },
   "Skills": {
     "Title": "Skills",
@@ -82,10 +82,10 @@
     "DownloadCV": "Download Full CV"
   },
   "Contact": {
-    "Title": "¡Let's talk!",
-    "Description": "¿Do you have a project in mind or just want to say hello? Don't hesitate to contact me. I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.",    
-    "SuccessMessage": "¡Message sent! Thank you for your message. I'll get back to you soon.",
-    "Information":  {
+    "Title": "Let's talk!",
+    "Description": "Do you have a project in mind or just want to say hello? Don't hesitate to contact me. I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.",
+    "SuccessMessage": "Message sent! Thank you for your message. I'll get back to you soon.",
+    "Information": {
       "Title": "Contact Information",
       "LabelEmail": "E-mail",
       "TextEmail": "deivis-andres90@hotmail.com",

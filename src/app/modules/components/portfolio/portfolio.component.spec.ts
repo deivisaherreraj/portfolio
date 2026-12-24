@@ -35,6 +35,16 @@ describe('PortfolioComponent', () => {
     expect(compiled.textContent).toContain('FeaturedProjects.ViewMore');
   });
 
+  it('should give every icon-only external project link an accessible name', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const externalLinks = Array.from(compiled.querySelectorAll('a[target="_blank"]'));
+
+    expect(externalLinks.length).toBeGreaterThan(0);
+    externalLinks.forEach((link) => {
+      expect(link.getAttribute('aria-label')).toBeTruthy();
+    });
+  });
+
   it('should render only the first three projects for the featured grid', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 

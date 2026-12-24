@@ -45,6 +45,14 @@ describe('HeaderComponent', () => {
     expect(compiled.textContent).toContain('Header.NavLinks.Home');
   });
 
+  it('should bind a translated accessible name to the mobile menu button', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const menuButton = compiled.querySelector('[data-testid="menu-toggle"]');
+
+    expect(menuButton?.getAttribute('aria-label')).toBe('Header.NavLinks.SwitchTo.ToggleMenu');
+    expect(menuButton?.getAttribute('aria-expanded')).toBe('false');
+  });
+
   it('should toggle the theme and persist the next mode', () => {
     const emitSpy = jest.spyOn(component.themeToggled, 'emit');
 

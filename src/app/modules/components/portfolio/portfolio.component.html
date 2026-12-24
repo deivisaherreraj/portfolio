@@ -74,6 +74,7 @@
                 <!-- Enlace a GitHub (se muestra solo si existe) -->
                 <a *ngIf="project.githubLink" [href]="project.githubLink"
                   target="_blank" rel="noopener noreferrer"
+                  [attr.aria-label]="'FeaturedProjects.Details.SourceCode' | translate"
                   class="text-zinc-400 hover:text-white transition-colors">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                     viewBox="0 0 24 24" fill="none"
@@ -90,6 +91,7 @@
                 <!-- Enlace al proyecto en vivo (se muestra solo si existe) -->
                 <a *ngIf="project.liveLink" [href]="project.liveLink"
                   target="_blank" rel="noopener noreferrer"
+                  [attr.aria-label]="'FeaturedProjects.Details.LiveDemo' | translate"
                   class="text-zinc-400 hover:text-white transition-colors">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                     viewBox="0 0 24 24" fill="none"
