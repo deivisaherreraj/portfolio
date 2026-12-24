@@ -66,6 +66,15 @@
       "Fullstack": "Full-Stack",
       "Mobile": "Mobile"
     },
+    "Status": {
+      "dev": "En Desarrollo",
+      "migration": "En Migración",
+      "testing": "Pruebas Unitarias",
+      "deploying": "En Despliegue",
+      "production": "En Producción",
+      "finalized": "Finalizado",
+      "paused": "Pausado"
+    },
     "Details": {
       "ProjectNotFound": "Proyecto No Encontrado",
       "ProjectNotFoundDesc": "El proyecto que estás buscando no existe.",
@@ -76,6 +85,12 @@
       "SourceCode": "Código Fuente",
       "LiveDemo": "Demo en Vivo"
     }
+  },
+  "PageError": {
+    "Title": "Página No Encontrada",
+    "Message": "Lo sentimos, la página que buscas no existe o ha sido movida.",
+    "BackToHome": "Volver al Inicio",
+    "GoBack": "Página Anterior"
   },
   "ProfessionalExperience": {
     "Title": "Experiencia Profesional",

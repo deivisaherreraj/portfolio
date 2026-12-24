@@ -41,9 +41,11 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" @staggerList>
                 <div *ngFor="let project of filteredProjects(); trackBy: trackById"
                     class="bg-zinc-800 rounded-xl overflow-hidden hover:shadow-lg hover:shadow-primary-500/10 transition-shadow card-item">
-                    <div class="h-48 overflow-hidden">
+                    <div class="h-48 overflow-hidden relative">
                         <img [src]="project.image" [alt]="project.title"
                             class="w-full h-full object-cover transition-transform hover:scale-105" />
+                        <app-project-status-badge *ngIf="project.status" [status]="project.status"
+                            class="absolute top-3 right-3"></app-project-status-badge>
                     </div>
 
                     <div class="p-6">
@@ -61,7 +63,7 @@
                         </div>
 
                         <div class="flex items-center justify-between">
-                            <a [routerLink]="['/project', project.id]"
+                            <a [routerLink]="[projectDetailBase, project.id]"
                                 class="text-primary-400 hover:text-primary-300 inline-flex items-center gap-1 text-sm">
                                 <span>{{ 'FeaturedProjects.ViewDetails' | translate }}</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"

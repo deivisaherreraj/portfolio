@@ -6,6 +6,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { BehaviorSubject } from 'rxjs';
 
 import { projects } from '@appcore/data/projects';
+import { AppPaths } from '@appcore/routing/app-paths';
 
 import { ProjectDetailComponent } from './project-detail.component';
 
@@ -50,13 +51,19 @@ describe('ProjectDetailComponent', () => {
     expect(compiled.textContent).toContain(projects[0].title);
   });
 
-  it('should redirect to the error page when the route id is missing from the data set', () => {
-    const navigateSpy = jest.spyOn(router, 'navigate').mockResolvedValue(true);
+  it('should show the 404 page without changing the URL when the project does not exist', () => {
+    const navigateSpy = jest.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
 
     paramMap$.next(convertToParamMap({ id: '999999' }));
     fixture.detectChanges();
 
     expect(component.project).toBeUndefined();
-    expect(navigateSpy).toHaveBeenCalledWith(['/page-error']);
+    expect(navigateSpy).toHaveBeenCalledWith(`/${AppPaths.notFound}`, { skipLocationChange: true });
+  });
+
+  it('should link back to the projects section of the home page like design A', () => {
+    const backLink = (fixture.nativeElement as HTMLElement).querySelector('[data-testid="back-to-projects"]');
+
+    expect(backLink?.getAttribute('href')).toBe('/#projects');
   });
 });

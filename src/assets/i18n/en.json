@@ -66,6 +66,15 @@
       "Fullstack": "Full-Stack",
       "Mobile": "Mobile"
     },
+    "Status": {
+      "dev": "In Development",
+      "migration": "Migrating",
+      "testing": "Unit Testing",
+      "deploying": "Deploying",
+      "production": "In Production",
+      "finalized": "Finished",
+      "paused": "Paused"
+    },
     "Details": {
       "ProjectNotFound": "Project Not Found",
       "ProjectNotFoundDesc": "The project you're looking for doesn't exist.",
@@ -76,6 +85,12 @@
       "SourceCode": "Source Code",
       "LiveDemo": "Live Demo"
     }
+  },
+  "PageError": {
+    "Title": "Page Not Found",
+    "Message": "Sorry, the page you are looking for doesn't exist or has been moved.",
+    "BackToHome": "Back to Home",
+    "GoBack": "Previous Page"
   },
   "ProfessionalExperience": {
     "Title": "Professional Experience",

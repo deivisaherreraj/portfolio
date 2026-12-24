@@ -12,6 +12,7 @@ import { PortfolioComponent } from '../modules/components/portfolio/portfolio.co
 import { SkillsComponent } from '../modules/components/skills/skills.component';
 import { ProjectDetailComponent } from '../modules/components/portfolio/pages/project-detail/project-detail.component';
 import { ProjectComponent } from '../modules/components/portfolio/pages/project/project.component';
+import { ProjectStatusBadgeComponent } from '../modules/components/portfolio/components/project-status-badge/project-status-badge.component';
 
 @NgModule({
   declarations: [
@@ -24,7 +25,8 @@ import { ProjectComponent } from '../modules/components/portfolio/pages/project/
     SkillsComponent,
     PortfolioComponent,
     ProjectComponent,
-    ProjectDetailComponent,    
+    ProjectDetailComponent,
+    ProjectStatusBadgeComponent,
     ContactComponent
   ],
   exports: [

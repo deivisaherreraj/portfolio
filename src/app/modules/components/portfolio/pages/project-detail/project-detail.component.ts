@@ -1,8 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { trigger, transition, style, animate } from '@angular/animations';
 
 import { projects } from '@appcore/data/projects';
+import { AppPaths, PROJECTS_SECTION_FRAGMENT } from '@appcore/routing/app-paths';
 import { Project } from '../../models/project.interface';
 
 @Component({
@@ -19,24 +21,26 @@ import { Project } from '../../models/project.interface';
   ],
 })
 export class ProjectDetailComponent implements OnInit {
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
+
+  /** Home page section the back link returns to, like design A. */
+  readonly projectsFragment = PROJECTS_SECTION_FRAGMENT;
+
   project: Project | undefined;
 
-  constructor(
-    private route: ActivatedRoute, 
-    private router: Router
-  ) { }
+  ngOnInit(): void {
+    this.route.paramMap
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(params => {
+        const id = params.get('id');
+        this.project = projects.find(p => p.id === id);
 
-  ngOnInit() {
-    // Suscribirse a los cambios en los parámetros de la URL
-    this.route.paramMap.subscribe(params => {
-      const id = params.get('id');
-      if (id) {
-        this.project = projects.find(p => p.id.toString() === id);
-        // Si el proyecto no se encuentra, puedes redirigir a una página de error
         if (!this.project) {
-          this.router.navigate(['/page-error']);
+          // Render the 404 page while keeping the requested URL visible.
+          this.router.navigateByUrl(`/${AppPaths.notFound}`, { skipLocationChange: true });
         }
-      }
-    });
+      });
   }
 }
