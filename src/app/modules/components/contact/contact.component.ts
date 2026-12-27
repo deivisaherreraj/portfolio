@@ -1,9 +1,17 @@
-import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { trigger, transition, style, animate, state } from '@angular/animations';
 import { NgForm } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
+import { finalize } from 'rxjs';
 
 import { Contact } from './models/contact.interface';
+import { ContactService } from './services/contact.service';
+
+type SubmitStatus = 'success' | 'error';
+
+/** How long the success or error message stays visible. */
+const FEEDBACK_DURATION_MS = 5000;
 
 @Component({
   selector: 'app-contact',
@@ -53,11 +61,18 @@ export class ContactComponent implements OnInit {
 
   // Estado de envío
   isSubmitting = false;
+  submitStatus: SubmitStatus | null = null;
   submitMessage = '';
+
+  private readonly contactService = inject(ContactService);
+  private readonly destroyRef = inject(DestroyRef);
+  private feedbackTimer?: ReturnType<typeof setTimeout>;
 
   constructor(
     readonly translate: TranslateService
-  ) { }
+  ) {
+    this.destroyRef.onDestroy(() => clearTimeout(this.feedbackTimer));
+  }
 
   ngOnInit(): void {
     // Implementa IntersectionObserver para la animación de entrada
@@ -73,29 +88,45 @@ export class ContactComponent implements OnInit {
     observer.observe(this.contactSection.nativeElement);
   }
 
-  // Método que maneja el envío del formulario
+  // Sends the message through EmailJS and reports success or failure.
   handleSubmit(form: NgForm): void {
+    if (form.invalid || this.isSubmitting) {
+      return;
+    }
+
     this.isSubmitting = true;
+    this.clearFeedback();
+
+    this.contactService
+      .send({ ...this.formData })
+      .pipe(
+        finalize(() => (this.isSubmitting = false)),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe({
+        next: () => {
+          form.resetForm();
+          this.formData = this.emptyForm();
+          this.showFeedback('success', 'Contact.SuccessMessage');
+        },
+        // Keep what the visitor typed so they can retry.
+        error: () => this.showFeedback('error', 'Contact.ErrorMessage'),
+      });
+  }
+
+  private showFeedback(status: SubmitStatus, messageKey: string): void {
+    this.submitStatus = status;
+    this.submitMessage = this.translate.instant(messageKey);
+    this.feedbackTimer = setTimeout(() => this.clearFeedback(), FEEDBACK_DURATION_MS);
+  }
+
+  private clearFeedback(): void {
+    clearTimeout(this.feedbackTimer);
+    this.submitStatus = null;
     this.submitMessage = '';
+  }
 
-    // Simula el envío del formulario con un temporizador
-    setTimeout(() => {
-      this.isSubmitting = false;
-      this.submitMessage = this.translate.instant('Contact.SuccessMessage');
-
-      // Reinicia el formulario
-      form.resetForm();
-      this.formData = {
-        name: '',
-        email: '',
-        subject: '',
-        message: ''
-      };
-
-      // Borra el mensaje después de 5 segundos
-      setTimeout(() => {
-        this.submitMessage = '';
-      }, 5000);
-    }, 1500);
+  private emptyForm(): Contact {
+    return { name: '', email: '', subject: '', message: '' };
   }
 }

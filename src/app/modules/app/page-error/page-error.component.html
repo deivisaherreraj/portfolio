@@ -1,36 +1,42 @@
-<div class="min-vh-100 d-flex align-items-center justify-content-center px-3">
-    <div class="text-center w-100" style="max-width: 720px" [@fadeSlideIn]>
-        <!-- Código de error grande con gradiente -->
-        <div class="mb-4 mb-md-5" [@scaleIn]>
-            <h1 class="display-1 fw-bold gradient-text m-0">
-                {{ errorCode }}
-            </h1>
-        </div>
-
-        <!-- Título -->
-        <h2 class="fw-bold mb-3 h2 h1-md" [@fadeInTitle]>
-            {{ title }}
-        </h2>
-
-        <!-- Mensaje -->
-        <p class="lead text-muted mb-4 mb-md-5" [@fadeInMsg]>
-            {{ message }}
-        </p>
-
-        <!-- Acciones -->
-        <div class="d-flex flex-column flex-sm-row align-items-center justify-content-center gap-3" [@fadeInActions]>
-            <!-- Ir al inicio -->
-            <button type="button" class="btn btn-primary rounded-pill px-4 py-2" (click)="goHome()">
-                <!-- Cambia por tu set de íconos si prefieres: -->
-                <i class="bi bi-house-door me-2" aria-hidden="true"></i>
-                <span>Volver al Inicio</span>
-            </button>
-
-            <!-- Volver atrás -->
-            <button *ngIf="showBackButton" type="button" class="btn btn-dark rounded-pill px-4 py-2" (click)="goBack()">
-                <i class="bi bi-arrow-left me-2" aria-hidden="true"></i>
-                <span>Página Anterior</span>
-            </button>
-        </div>
+<div class="min-h-screen flex items-center justify-center px-6">
+  <div class="max-w-2xl text-center" [@fadeSlideIn]>
+    <!-- Large error code with the brand gradient -->
+    <div class="mb-8" [@scaleIn]>
+      <h1 class="text-9xl font-bold bg-gradient-to-r from-primary-500 to-secondary-500 bg-clip-text text-transparent">
+        {{ errorCode }}
+      </h1>
     </div>
+
+    <h2 class="text-3xl md:text-4xl font-bold mb-4" [@fadeInTitle]>
+      {{ titleKey | translate }}
+    </h2>
+
+    <p class="text-lg text-zinc-400 mb-8" [@fadeInMsg]>
+      {{ messageKey | translate }}
+    </p>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4" [@fadeInActions]>
+      <button type="button" (click)="goHome()"
+        class="bg-primary-500 hover:bg-primary-600 text-white px-8 py-3 rounded-full inline-flex items-center space-x-2 transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          class="lucide lucide-house" aria-hidden="true">
+          <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+          <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        </svg>
+        <span>{{ 'PageError.BackToHome' | translate }}</span>
+      </button>
+
+      <button *ngIf="showBackButton" type="button" (click)="goBack()"
+        class="bg-zinc-800 hover:bg-zinc-700 text-white px-8 py-3 rounded-full inline-flex items-center space-x-2 transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          class="lucide lucide-arrow-left" aria-hidden="true">
+          <path d="m12 19-7-7 7-7"></path>
+          <path d="M19 12H5"></path>
+        </svg>
+        <span>{{ 'PageError.GoBack' | translate }}</span>
+      </button>
+    </div>
+  </div>
 </div>

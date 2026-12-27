@@ -4,6 +4,7 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterTestingModule } from '@angular/router/testing';
 
 import { ProjectComponent } from './project.component';
+import { ProjectStatusBadgeComponent } from '../../components/project-status-badge/project-status-badge.component';
 
 @Pipe({ name: 'translate' })
 class TranslatePipeStub implements PipeTransform {
@@ -19,7 +20,7 @@ describe('ProjectComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [NoopAnimationsModule, RouterTestingModule],
-      declarations: [ProjectComponent, TranslatePipeStub]
+      declarations: [ProjectComponent, ProjectStatusBadgeComponent, TranslatePipeStub]
     }).compileComponents();
 
     fixture = TestBed.createComponent(ProjectComponent);

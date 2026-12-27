@@ -1,14 +1,19 @@
-import { FilterCategory } from "@appcore/type/utils.type";
+import { ProjectCategory } from '@appcore/type/utils.type';
 
-// Definimos una interfaz para el objeto Project para asegurar la tipado
+/** Lifecycle statuses of a project, as defined in design A. */
+export const PROJECT_STATUSES = ['dev', 'migration', 'testing', 'deploying', 'production', 'finalized', 'paused'] as const;
+
+export type ProjectStatus = (typeof PROJECT_STATUSES)[number];
+
 export interface Project {
-  id: number;
+  id: string;
   title: string;
   description: string;
   image: string;
   tags: string[];
-  category: FilterCategory | FilterCategory[];
+  category: ProjectCategory[];
+  status?: ProjectStatus;
   liveLink?: string;
   githubLink?: string;
-  details: string;  
+  details: string;
 }

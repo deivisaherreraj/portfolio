@@ -82,6 +82,16 @@ describe('AppComponent', () => {
     expect(compiled.querySelector('app-footer')).not.toBeNull();
   });
 
+  it('should paint the dark palette only under the dark variant, like design A', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const shell = (fixture.nativeElement as HTMLElement).firstElementChild as HTMLElement;
+
+    expect(shell.classList).toContain('bg-white');
+    expect(shell.classList).toContain('dark:bg-zinc-900');
+    expect(shell.classList).not.toContain('dark:bg-white');
+  });
+
   it('should initialize translation and title services for the shell', () => {
     TestBed.createComponent(AppComponent);
 

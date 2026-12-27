@@ -39,4 +39,14 @@ describe('EducationComponent', () => {
 
     expect(compiled.querySelectorAll('div.bg-zinc-800.p-6.rounded-xl')).toHaveLength(component.experiences.length);
   });
+
+  it('should render role, period and description from translation keys', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const [first] = component.experiences;
+
+    expect(compiled.textContent).toContain(`ProfessionalExperience.Items.${first.key}.Role`);
+    expect(compiled.textContent).toContain(`ProfessionalExperience.Items.${first.key}.Period`);
+    expect(compiled.textContent).toContain(`ProfessionalExperience.Items.${first.key}.Description`);
+    expect(compiled.textContent).toContain(first.company);
+  });
 });

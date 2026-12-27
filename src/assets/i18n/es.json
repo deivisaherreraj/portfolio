@@ -66,6 +66,15 @@
       "Fullstack": "Full-Stack",
       "Mobile": "Mobile"
     },
+    "Status": {
+      "dev": "En Desarrollo",
+      "migration": "En Migración",
+      "testing": "Pruebas Unitarias",
+      "deploying": "En Despliegue",
+      "production": "En Producción",
+      "finalized": "Finalizado",
+      "paused": "Pausado"
+    },
     "Details": {
       "ProjectNotFound": "Proyecto No Encontrado",
       "ProjectNotFoundDesc": "El proyecto que estás buscando no existe.",
@@ -77,14 +86,38 @@
       "LiveDemo": "Demo en Vivo"
     }
   },
+  "PageError": {
+    "Title": "Página No Encontrada",
+    "Message": "Lo sentimos, la página que buscas no existe o ha sido movida.",
+    "BackToHome": "Volver al Inicio",
+    "GoBack": "Página Anterior"
+  },
   "ProfessionalExperience": {
     "Title": "Experiencia Profesional",
-    "DownloadCV": "Descargar CV completo"
+    "DownloadCV": "Descargar CV completo",
+    "Items": {
+      "Experience1": {
+        "Role": "Senior Software Engineer",
+        "Period": "2020 - Actualidad",
+        "Description": "Lideré el desarrollo de la plataforma SaaS empresarial, gestionando un equipo de 6 ingenieros. Implementé una arquitectura de microservicios que mejoró la confiabilidad del sistema en un 40 % y redujo el tiempo de implementación en un 60 %."
+      },
+      "Experience2": {
+        "Role": "Full Stack Developer",
+        "Period": "2017 - 2020",
+        "Description": "Desarrollé aplicaciones web responsivas para clientes en los sectores financiero y de salud. Creé un sistema de gestión de pacientes que optimizó las operaciones de 12 instalaciones médicas."
+      },
+      "Experience3": {
+        "Role": "Frontend Developer",
+        "Period": "2015 - 2017",
+        "Description": "Diseñé e implementé interfaces de usuario para sitios web de comercio electrónico y marketing. Colaboré con diseñadores de UX para crear experiencias web intuitivas y accesibles."
+      }
+    }
   },
   "Contact": {
     "Title": "¡Hablemos!",
     "Description": "¿Tienes un proyecto en mente o simplemente quieres saludarme? No dudes en contactarme. Siempre estoy abierto a conversar sobre nuevos proyectos, ideas creativas u oportunidades para formar parte de tu visión.",        
     "SuccessMessage": "¡Mensaje enviado! Gracias por tu mensaje. Te responderé pronto.",
+    "ErrorMessage": "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme directamente por correo.",
     "Information":  {
       "Title": "Información de Contacto",
       "LabelEmail": "E-mail",
@@ -106,6 +139,7 @@
   },
   "Footer": {
     "Copyright": "Todos los derechos reservados.",
-    "Text": "Hecho con ❤️ y mucho café"
+    "Text": "Hecho con ❤️ y mucho café",
+    "ScrollToTop": "Volver arriba"
   }
 }

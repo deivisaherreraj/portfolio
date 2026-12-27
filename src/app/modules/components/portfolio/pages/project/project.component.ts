@@ -2,6 +2,7 @@ import { Component, ChangeDetectionStrategy, Input, computed, signal } from '@an
 import { trigger, transition, style, animate, query, stagger } from '@angular/animations';
 
 import { projects } from '@appcore/data/projects';
+import { AppPaths } from '@appcore/routing/app-paths';
 import { FilterCategory } from '@appcore/type/utils.type';
 import { Project } from '../../models/project.interface';
 
@@ -52,6 +53,8 @@ export class ProjectComponent {
   /** Si los pasas desde fuera, reemplazan a los default */
   @Input() projects: Project[] = projects;
 
+  readonly projectDetailBase = `/${AppPaths.project}`;
+
   trackById = (_: number, p: Project) => p.id;
 
   readonly filterCategories: FilterCategory[] = ['All', 'Frontend', 'Backend', 'Fullstack', 'Mobile'];
@@ -60,10 +63,7 @@ export class ProjectComponent {
   readonly filteredProjects = computed(() => {
     const filter = this.activeFilter();
     if (filter === 'All') return this.projects;
-    return this.projects.filter(p => {
-      const cats = Array.isArray(p.category) ? p.category : [p.category];
-      return cats.includes(filter);
-    });
+    return this.projects.filter(p => p.category.includes(filter));
   });
 
   setActiveFilter(cat: FilterCategory) {

@@ -3,7 +3,7 @@
     "PageTitle": "DherreraDev by Deivis Herrera | Full-Stack Web & Mobile App Development",
     "PageSubTitle": "Hello 👋 my name is Deivis Herrera | @dherreradev"
   },
-  "Greeting": "Hello 👋, I'm a",
+  "Greeting": "Hello 👋, I'm",
   "Name": "Herrera, Deivis",
   "JobTitle": "Systems Engineer",
   "HomeTitle": "Senior Software Engineer",
@@ -38,9 +38,9 @@
     "FullStackTitle": "Full-Stack Development",
     "FullStackDescription": "Building comprehensive solutions with modern technologies and best practices.",
     "TechnicalLeadershipTitle": "Technical Leadership",
-    "TechnicalLeadershipDescription": "Guiding development teams to deliver high-quality software to time.",
+    "TechnicalLeadershipDescription": "Guiding development teams to deliver high-quality software on time.",
     "OptimizationTitle": "Optimization",
-    "OptimizationDescription": "Improved performance and user experience."
+    "OptimizationDescription": "Improving performance and user experience."
   },
   "Skills": {
     "Title": "Skills",
@@ -66,6 +66,15 @@
       "Fullstack": "Full-Stack",
       "Mobile": "Mobile"
     },
+    "Status": {
+      "dev": "In Development",
+      "migration": "Migrating",
+      "testing": "Unit Testing",
+      "deploying": "Deploying",
+      "production": "In Production",
+      "finalized": "Finished",
+      "paused": "Paused"
+    },
     "Details": {
       "ProjectNotFound": "Project Not Found",
       "ProjectNotFoundDesc": "The project you're looking for doesn't exist.",
@@ -77,15 +86,39 @@
       "LiveDemo": "Live Demo"
     }
   },
+  "PageError": {
+    "Title": "Page Not Found",
+    "Message": "Sorry, the page you are looking for doesn't exist or has been moved.",
+    "BackToHome": "Back to Home",
+    "GoBack": "Previous Page"
+  },
   "ProfessionalExperience": {
     "Title": "Professional Experience",
-    "DownloadCV": "Download Full CV"
+    "DownloadCV": "Download Full CV",
+    "Items": {
+      "Experience1": {
+        "Role": "Senior Software Engineer",
+        "Period": "2020 - Present",
+        "Description": "Led development of an enterprise SaaS platform, managing a team of 6 engineers. Implemented a microservices architecture that improved system reliability by 40% and reduced deployment time by 60%."
+      },
+      "Experience2": {
+        "Role": "Full Stack Developer",
+        "Period": "2017 - 2020",
+        "Description": "Developed responsive web applications for clients in the finance and healthcare sectors. Created a patient management system that streamlined operations for 12 medical facilities."
+      },
+      "Experience3": {
+        "Role": "Frontend Developer",
+        "Period": "2015 - 2017",
+        "Description": "Designed and implemented user interfaces for e-commerce and marketing websites. Collaborated with UX designers to create intuitive, accessible web experiences."
+      }
+    }
   },
   "Contact": {
-    "Title": "¡Let's talk!",
-    "Description": "¿Do you have a project in mind or just want to say hello? Don't hesitate to contact me. I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.",    
-    "SuccessMessage": "¡Message sent! Thank you for your message. I'll get back to you soon.",
-    "Information":  {
+    "Title": "Let's talk!",
+    "Description": "Do you have a project in mind or just want to say hello? Don't hesitate to contact me. I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.",
+    "SuccessMessage": "Message sent! Thank you for your message. I'll get back to you soon.",
+    "ErrorMessage": "The message could not be sent. Please try again or email me directly.",
+    "Information": {
       "Title": "Contact Information",
       "LabelEmail": "E-mail",
       "TextEmail": "deivis-andres90@hotmail.com",
@@ -106,6 +139,7 @@
   },
   "Footer": {
     "Copyright": "All rights reserved.",
-    "Text": "Made with ❤️ and a lot of coffee"
+    "Text": "Made with ❤️ and a lot of coffee",
+    "ScrollToTop": "Scroll to top"
   }
 }

@@ -15,7 +15,7 @@
         </h1>
         <div class="flex flex-col items-center gap-3 mb-6" [@slideUp]="'in'" [style.animation-delay]="'400ms'">
           <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-6">
-            <span class="bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
+            <span class="bg-gradient-to-r from-primary-500 to-secondary-500 bg-clip-text text-transparent">
               {{ 'JobTitle' | translate }}
             </span>
           </h2>
@@ -33,7 +33,7 @@
         </p>
         <div class="flex-col sm:flex-row gap-4 justify-center" [@slideUp]="'in'" [style.animation-delay]="'800ms'">
           <button type="button" (click)="scrollTo('projects')"
-            class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-full inline-flex items-center space-x-2 transition-transform duration-300 transform hover:scale-105 active:scale-95 cursor-pointer">
+            class="bg-primary-500 hover:bg-primary-600 text-white px-6 py-3 rounded-full inline-flex items-center space-x-2 transition-transform duration-300 transform hover:scale-105 active:scale-95 cursor-pointer">
             <span>{{ 'ViewWork' | translate }}</span>
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -46,7 +46,7 @@
       </div>
     </div>
     <button type="button" (click)="scrollTo('about')"
-      class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center text-sm font-medium text-zinc-500 dark:text-gray-400 hover:text-blue-400 dark:hover:text-blue-400 transition-colors animate-fade-in cursor-pointer"
+      class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center text-sm font-medium text-zinc-500 dark:text-gray-400 hover:text-primary-400 dark:hover:text-primary-400 transition-colors animate-fade-in cursor-pointer"
       [style.animation-delay]="'1000ms'">
       <span class="mb-2">{{ 'Scroll' | translate }}</span>
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
