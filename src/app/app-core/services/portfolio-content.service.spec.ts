@@ -10,7 +10,7 @@ describe('PortfolioContentService', () => {
     'https://demo.supabase.co/rest/v1/experience' +
     '?select=company,role_es,role_en,period_es,period_en,description_es,description_en,technologies,sites!inner(slug)' +
     '&sites.slug=eq.portfolio&is_published=eq.true&order=order_index.asc';
-  const profileUrl = 'https://demo.supabase.co/rest/v1/profile?select=primary_socials&limit=1';
+  const profileUrl = 'https://demo.supabase.co/rest/v1/profile?select=primary_socials&order=created_at.asc&limit=1';
 
   let service: PortfolioContentService;
   let http: HttpTestingController;
@@ -61,6 +61,28 @@ describe('PortfolioContentService', () => {
           technologies: ['Angular']
         }
       ]);
+    });
+
+    it('should map null technologies to an empty list', () => {
+      setup(config);
+      let result: { technologies: string[] }[] = [];
+
+      service.experiences().subscribe((entries) => (result = entries));
+
+      http.expectOne(experienceUrl).flush([
+        {
+          company: 'A',
+          role_es: 'r',
+          role_en: 'R',
+          period_es: 'p',
+          period_en: 'P',
+          description_es: 'd',
+          description_en: 'D',
+          technologies: null
+        }
+      ]);
+
+      expect(result[0].technologies).toEqual([]);
     });
 
     it('should propagate a Supabase error to the caller', () => {
@@ -130,6 +152,69 @@ describe('PortfolioContentService', () => {
         }
       ]);
 
+      expect(result).toEqual([]);
+    });
+
+    it('should treat mailto links case-insensitively as internal', () => {
+      setup(config);
+      let result: unknown;
+
+      service.socialLinks().subscribe((links) => (result = links));
+
+      http.expectOne(profileUrl).flush([
+        {
+          primary_socials: [
+            { url: 'MAILTO:me@example.com', icon: 'fa-regular fa-envelope', label: 'Email', priority: 1, is_active: true }
+          ]
+        }
+      ]);
+
+      expect(result).toEqual([{ label: 'Email', url: 'MAILTO:me@example.com', icon: 'mail', external: false }]);
+    });
+
+    it('should drop mailto links without an address and data URLs', () => {
+      setup(config);
+      let result: unknown;
+
+      service.socialLinks().subscribe((links) => (result = links));
+
+      http.expectOne(profileUrl).flush([
+        {
+          primary_socials: [
+            { url: 'mailto:', icon: 'x', label: 'Empty', priority: 1 },
+            { url: 'data:text/html,<b>x</b>', icon: 'x', label: 'Data', priority: 2 }
+          ]
+        }
+      ]);
+
+      expect(result).toEqual([]);
+    });
+
+    it('should only keep entries whose is_active flag is not an explicit false', () => {
+      setup(config);
+      let result: unknown;
+
+      service.socialLinks().subscribe((links) => (result = links));
+
+      http.expectOne(profileUrl).flush([
+        {
+          primary_socials: [
+            { url: 'https://a.example.com', icon: 'x', label: 'Missing flag', priority: 1 },
+            { url: 'https://b.example.com', icon: 'x', label: 'String false', priority: 2, is_active: 'false' }
+          ]
+        }
+      ]);
+
+      expect(result).toEqual([{ label: 'Missing flag', url: 'https://a.example.com', icon: 'link', external: true }]);
+    });
+
+    it('should return no links when primary_socials is not an array', () => {
+      setup(config);
+      let result: unknown;
+
+      service.socialLinks().subscribe((links) => (result = links));
+
+      http.expectOne(profileUrl).flush([{ primary_socials: null }]);
       expect(result).toEqual([]);
     });
 

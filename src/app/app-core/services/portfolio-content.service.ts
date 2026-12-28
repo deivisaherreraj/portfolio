@@ -67,7 +67,11 @@ export class PortfolioContentService {
   }
 
   socialLinks(): Observable<SocialLink[]> {
-    const params = new HttpParams().set('select', 'primary_socials').set('limit', '1');
+    // The shared project has a single profile row; the order keeps the read deterministic.
+    const params = new HttpParams()
+      .set('select', 'primary_socials')
+      .set('order', 'created_at.asc')
+      .set('limit', '1');
 
     return this.get<ProfileRow[]>('profile', params).pipe(
       map((rows) => this.toSocialLinks(rows[0]?.primary_socials))
@@ -104,7 +108,8 @@ export class PortfolioContentService {
 
     return raw
       .filter(isRecord)
-      .filter((entry) => entry['is_active'] !== false)
+      // A missing flag means active; any explicit non-true value (false, 'false') hides the link.
+      .filter((entry) => entry['is_active'] === undefined || entry['is_active'] === true)
       .map((entry) => ({
         label: typeof entry['label'] === 'string' ? entry['label'].trim() : '',
         url: typeof entry['url'] === 'string' ? entry['url'].trim() : '',
@@ -117,7 +122,7 @@ export class PortfolioContentService {
         label,
         url,
         icon: toSocialIcon(icon),
-        external: !url.startsWith('mailto:'),
+        external: new URL(url).protocol !== 'mailto:',
       }));
   }
 }
@@ -126,10 +131,15 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-/** Only absolute web links and mailto links are rendered; anything else is dropped. */
+/** Only absolute web links and mailto links with an address are rendered; anything else is dropped. */
 function isSafeLink(url: string): boolean {
   try {
-    return ['https:', 'http:', 'mailto:'].includes(new URL(url).protocol);
+    const { protocol, pathname } = new URL(url);
+
+    if (protocol === 'mailto:') {
+      return pathname.trim() !== '';
+    }
+    return protocol === 'https:' || protocol === 'http:';
   } catch {
     return false;
   }
