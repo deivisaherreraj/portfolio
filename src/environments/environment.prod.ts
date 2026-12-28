@@ -11,9 +11,8 @@ export const environment = {
   },
   // Supabase Data API for public content (experience and social links).
   // Use only the publishable key; never a secret or service_role key.
-  // TODO: set the publishable key once it is verified.
   supabase: {
     url: 'https://noksxdykzdfliayorqmu.supabase.co',
-    publishableKey: ''
+    publishableKey: 'sb_publishable_rEPEakiCTSz6VCvkdBb8jA__PeJZLtN'
   }
 };
