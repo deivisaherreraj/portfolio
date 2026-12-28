@@ -4,7 +4,8 @@ import { Title } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
 import { trigger, transition, style, animate, query, group } from '@angular/animations';
 
-import { Language, Theme } from '@appcore/type/utils.type';
+import { Language } from '@appcore/type/utils.type';
+import { ThemeService } from '@appcore/services/theme.service';
 
 @Component({
   selector: 'app-root',
@@ -38,11 +39,11 @@ import { Language, Theme } from '@appcore/type/utils.type';
   ]
 })
 export class AppComponent {
-  theme: Theme = 'dark';
-
   constructor(
     readonly translate: TranslateService,
-    readonly titleService: Title
+    readonly titleService: Title,
+    // Eagerly created so the stored theme is applied before the first render.
+    readonly themeService: ThemeService
   ) {
     this.translate.addLangs(['es', 'en']);
     this.translate.setDefaultLang('es');
@@ -50,19 +51,6 @@ export class AppComponent {
     this.translate.get('TextosAplicacion.PageTitle').subscribe((res: string) => {
       this.titleService.setTitle(res);
     });
-
-    // Carga el tema guardado en localStorage al iniciar la aplicación
-    const savedTheme = localStorage.getItem('theme') as Theme || 'dark';
-    this.theme = savedTheme;
-    
-    // Aplica la clase 'dark' al elemento <html>    
-    document.documentElement.classList.toggle('dark', this.theme === 'dark');
-  }
-
-  toggleTheme(): void {
-    this.theme = this.theme === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('theme', this.theme);
-    document.documentElement.classList.toggle('dark', this.theme === 'dark');
   }
 
   getRouteAnimationData(outlet: RouterOutlet) {

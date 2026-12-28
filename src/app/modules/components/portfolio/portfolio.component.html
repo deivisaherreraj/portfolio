@@ -5,7 +5,7 @@
       <h2 class="text-3xl md:text-4xl font-bold mb-4">
         {{ 'FeaturedProjects.Title' | translate }}
       </h2>
-      <div class="w-20 h-1 bg-blue-500 mx-auto"></div>
+      <div class="w-20 h-1 bg-primary-500 mx-auto"></div>
       <p class="mt-6 text-zinc-400 max-w-2xl mx-auto">
         {{ 'FeaturedProjects.Description' | translate }}
       </p>
@@ -22,7 +22,7 @@
         (click)="setFilter(category)"
         class="px-6 py-2 rounded-full font-medium transition-all focus:outline-none focus-visible:ring"
         [ngClass]="isActive(category)
-          ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/50'
+          ? 'bg-primary-500 text-white shadow-lg shadow-primary-500/50'
           : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'"
         [attr.aria-label]="'Filter by ' + category"
         [attr.aria-pressed]="isActive(category)">
@@ -39,10 +39,12 @@
       <div [@listStagger]="filteredProjects().length" class="contents">
         <!-- Itera sobre el array de proyectos con *ngFor -->
         <div *ngFor="let project of filteredProjects(); trackBy: trackByProjectId" 
-          class="bg-zinc-800 rounded-xl overflow-hidden hover:shadow-lg hover:shadow-blue-500/10 transition-shadow">
-          <div class="h-48 overflow-hidden">
+          class="bg-zinc-800 rounded-xl overflow-hidden hover:shadow-lg hover:shadow-primary-500/10 transition-shadow">
+          <div class="h-48 overflow-hidden relative">
             <img [src]="project.image" [alt]="project.title"
               class="w-full h-full object-cover transition-transform hover:scale-105" />
+            <app-project-status-badge *ngIf="project.status" [status]="project.status"
+              class="absolute top-3 right-3"></app-project-status-badge>
           </div>
           <div class="p-6">
             <h3 class="text-xl font-semibold mb-2">{{ project.title }}</h3>
@@ -57,8 +59,8 @@
             <div class="flex items-center justify-between">
               <!-- Enlace a la página de detalles del proyecto -->
               <!-- Nota: Para que routerLink funcione, necesitarás tener el RouterModule configurado -->
-              <a [routerLink]="['/project', project.id]"
-                class="text-blue-400 hover:text-blue-300 inline-flex items-center gap-1 text-sm">
+              <a [routerLink]="[projectDetailBase, project.id]"
+                class="text-primary-400 hover:text-primary-300 inline-flex items-center gap-1 text-sm">
                 <span>{{ 'FeaturedProjects.ViewDetails' | translate }}</span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                   viewBox="0 0 24 24" fill="none"
@@ -74,6 +76,7 @@
                 <!-- Enlace a GitHub (se muestra solo si existe) -->
                 <a *ngIf="project.githubLink" [href]="project.githubLink"
                   target="_blank" rel="noopener noreferrer"
+                  [attr.aria-label]="'FeaturedProjects.Details.SourceCode' | translate"
                   class="text-zinc-400 hover:text-white transition-colors">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                     viewBox="0 0 24 24" fill="none"
@@ -90,6 +93,7 @@
                 <!-- Enlace al proyecto en vivo (se muestra solo si existe) -->
                 <a *ngIf="project.liveLink" [href]="project.liveLink"
                   target="_blank" rel="noopener noreferrer"
+                  [attr.aria-label]="'FeaturedProjects.Details.LiveDemo' | translate"
                   class="text-zinc-400 hover:text-white transition-colors">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                     viewBox="0 0 24 24" fill="none"
@@ -110,7 +114,7 @@
       </div>
     </div>
     <div class="text-center mt-12">
-      <a routerLink="/project"
+      <a [routerLink]="projectsListLink"
         class="px-8 py-3 bg-zinc-800 hover:bg-zinc-700 text-white rounded-full inline-flex items-center gap-2 transition-colors">
         <span>{{ 'FeaturedProjects.ViewMore' | translate }}</span>
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"

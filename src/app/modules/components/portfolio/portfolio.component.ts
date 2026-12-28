@@ -2,6 +2,7 @@ import { Component, OnInit, ElementRef, ViewChild, ChangeDetectionStrategy, NgZo
 import { trigger, transition, style, animate, state, query, stagger } from '@angular/animations';
 
 import { projects } from '@appcore/data/projects';
+import { AppPaths } from '@appcore/routing/app-paths';
 import { FilterCategory } from '@appcore/type/utils.type';
 import { Project } from './models/project.interface';
 
@@ -49,8 +50,11 @@ export class PortfolioComponent implements OnInit, AfterViewInit {
   filtersInView = false;
   gridInView = false;
 
+  readonly projectsListLink = `/${AppPaths.projects}`;
+  readonly projectDetailBase = `/${AppPaths.project}`;
+
   trackByIndex = (i: number) => i;
-  trackByProjectId = (_: number, p: { id: number }) => p.id;
+  trackByProjectId = (_: number, p: Project) => p.id;
   trackByValue = (_: number, v: string) => v;
 
   // Filtros como en React
@@ -61,11 +65,13 @@ export class PortfolioComponent implements OnInit, AfterViewInit {
   readonly projects = signal<Project[]>(projects);
 
   // Equivalente a filteredProjects de React
+  // Filter first, then keep the first three matches (same as design A).
   readonly filteredProjects = computed(() => {
     const filter = this.activeFilter();
-    const items = this.projects().slice(0, 3);
-    if (filter === 'All') return items;
-    return items.filter(p => Array.isArray(p.category) ? p.category.includes(filter) : p.category === filter);
+    const matches = filter === 'All'
+      ? this.projects()
+      : this.projects().filter(p => p.category.includes(filter));
+    return matches.slice(0, 3);
   });
 
   constructor(

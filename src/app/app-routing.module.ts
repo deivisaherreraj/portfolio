@@ -1,20 +1,24 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-import { HomeComponent } from './modules/app/home/home.component';
-import { ProjectComponent } from '@appmodules/components/portfolio/pages/project/project.component';
-import { ProjectDetailComponent } from './modules/components/portfolio/pages/project-detail/project-detail.component';
+import { AppPaths } from '@appcore/routing/app-paths';
+import { HomeComponent } from '@appmodules/app/home/home.component';
 import { PageErrorComponent } from '@appmodules/app/page-error/page-error.component';
+import { ProjectComponent } from '@appmodules/components/portfolio/pages/project/project.component';
+import { ProjectDetailComponent } from '@appmodules/components/portfolio/pages/project-detail/project-detail.component';
 
-const appRoutes: Routes = [
-  { path: '', component: HomeComponent },
-  { path: 'project', component: ProjectComponent },
-  { path: 'project/:id', component: ProjectDetailComponent },
+export const appRoutes: Routes = [
+  { path: AppPaths.home, component: HomeComponent, pathMatch: 'full' },
+  { path: AppPaths.projects, component: ProjectComponent },
+  { path: `${AppPaths.project}/:id`, component: ProjectDetailComponent },
+  // Legacy URL of the projects list, kept so existing links keep working.
+  { path: AppPaths.project, redirectTo: AppPaths.projects, pathMatch: 'full' },
+  { path: AppPaths.notFound, component: PageErrorComponent },
   { path: '**', component: PageErrorComponent },
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(appRoutes)],
+  imports: [RouterModule.forRoot(appRoutes, { anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' })],
   exports: [RouterModule]
 })
 export class AppRoutingModule { }

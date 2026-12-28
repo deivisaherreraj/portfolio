@@ -41,7 +41,7 @@ El [PR #12](https://github.com/deivisaherreraj/portfolio/pull/12) incorporó la 
 | `.github/workflows/ci-portfolio.yml` | Ejecutar calidad y la matriz de política en PR y push a ambas ramas. Las acciones externas se fijan a commits y el token solo puede leer el contenido. |
 | `.github/workflows/origen-promocion.yml` | Incorporar la validación de nombre para `develop` sin alterar el criterio de promoción a `main`. |
 | `scripts/test-branch-policy.mjs` | Probar el shell exacto de ambos validadores y su separación por rama base. |
-| `netlify.toml` | Versionar comando y carpeta de publicación, instalar desde `bun.lock` sin modificarlo y alinear runtimes con CI. No configura el enlace Git, dominios ni secretos. |
+| `netlify.toml` | Versionar comando y carpeta de publicación, instalar desde `bun.lock` sin modificarlo y alinear runtimes con CI, y reescribir las rutas de la SPA a `index.html`. No configura el enlace Git, dominios ni secretos. |
 | `docs/OPERACION_Y_DESPLIEGUE.md` | Documentar ramas, Netlify, verificación de la publicación y recuperación. |
 | `README.md` | Enlazar esta guía y alinear los ejemplos con Bun y Jest. |
 
@@ -71,7 +71,7 @@ Verificar en este proyecto, sin crear un duplicado:
 2. **Producción:** rama `main`. `develop` es la única rama adicional seleccionada para *branch deploys*. Los Deploy Previews se generan en URLs separadas y los no confiables requieren aprobación. El [primer deploy de `develop`](https://app.netlify.com/projects/dherreraj-portfolio/deploys/6b292d059045b87c8b77fb6f) completó en `b92f8bd`; validar cada nuevo SHA en **Deploys**. La [URL de desarrollo](https://develop--dherreraj-portfolio.netlify.app/) está separada del sitio público de producción. Revisar los contextos antes de habilitar variables: no copiar secretos de producción a previews.
 3. **Build:** `netlify.toml` define `bun install --frozen-lockfile && bun run build --configuration production`. **Publish directory:** `dist/portfolio-frontend`. Confirmar el comando, Node.js y Bun en el log del primer build administrado. No sobrescribir el archivo con un comando distinto en el panel sin comprobar su efecto.
 4. **Dependencias:** `bun.lock` es la fuente de verdad. El comando explícito revalida el lockfile aun si la imagen de Netlify realiza una instalación previa. Revisar los logs de esa fase en una preview: si la detección del gestor resulta incompatible y el build no llega al comando, resolverlo en `develop` antes de publicar. No crear un segundo lockfile por accidente.
-5. **Rutas de SPA:** probar enlaces directos y recarga de rutas Angular. Si el hosting devuelve 404 para rutas válidas, verificar la configuración actual de reescrituras antes de agregar una regla de fallback. No usar esa regla para esconder archivos estáticos ausentes.
+5. **Rutas de SPA:** `netlify.toml` reescribe `/*` a `/index.html` con estado `200`, sin `force`, para que un enlace directo o una recarga de una ruta Angular (por ejemplo `/projects` o `/project/1`) no devuelva el 404 de Netlify. Como no fuerza la regla, los archivos que existen se sirven tal cual. Las rutas desconocidas muestran la página 404 de la app con estado HTTP `200`. Probar enlaces directos y recarga de rutas Angular después de cada cambio de rutas. No usar esa regla para esconder archivos estáticos ausentes.
 
 La configuración no prueba que se haya publicado el último commit: la fuente de verdad es la ficha en **Deploys**, con su contexto, rama, SHA y estado.
 
