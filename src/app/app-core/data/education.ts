@@ -1,11 +1,12 @@
 import { Experience } from '@appmodules/components/education/models/education.interface';
 
 /**
- * Professional experience timeline, newest first.
+ * Fallback experience timeline, newest first.
  *
- * TODO(real-data): these are the design A sample entries. Replace them with the real
- * work history: update company and technologies here, and role, period and description
- * in `src/assets/i18n/es.json` and `en.json` under `ProfessionalExperience.Items.<key>`.
+ * The real work history lives in the Supabase `experience` table and is read by
+ * `PortfolioContentService`. These design A sample entries are shown only when Supabase
+ * is not configured, fails, or has no published rows. Their role, period and description
+ * live in `src/assets/i18n/es.json` and `en.json` under `ProfessionalExperience.Items.<key>`.
  */
 export const experiences: Experience[] = [
     {

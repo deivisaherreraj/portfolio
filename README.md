@@ -33,3 +33,12 @@ El formulario de contacto envía los mensajes con la API REST de [EmailJS](https
 4. En la configuración de seguridad de la cuenta de EmailJS, restringir las solicitudes al dominio del sitio.
 
 Estos identificadores son públicos por diseño porque viajan al navegador. La restricción de dominio y los límites de EmailJS son los que protegen la cuenta.
+
+## Contenido desde Supabase
+
+La experiencia profesional y los enlaces sociales se leen del proyecto de Supabase compartido con Link in Bio, a través de la Data API (PostgREST) y sin dependencias nuevas.
+
+- **Experiencia:** tabla `public.experience`, filtrada por el sitio `portfolio` y `is_published = true`, ordenada por `order_index`. Guarda los textos en español e inglés (`role_es`/`role_en`, `period_es`/`period_en`, `description_es`/`description_en`). La migración está en `supabase/migrations/`.
+- **Enlaces sociales:** campo `profile.primary_socials`; se muestran los activos, ordenados por `priority`. Solo se aceptan URLs `https:`, `http:` y `mailto:`.
+
+Configurar `supabase.url` y `supabase.publishableKey` en `src/environments/environment.ts` y `src/environments/environment.prod.ts`. Usar solo la publishable key, nunca la secret ni la service_role: viaja al navegador y Row Level Security decide qué puede leer. Mientras falte la clave, falle Supabase o no haya filas publicadas, la experiencia muestra las entradas de ejemplo de `src/app/app-core/data/education.ts` y el bloque de enlaces sociales no se muestra.

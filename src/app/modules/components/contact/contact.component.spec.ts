@@ -5,8 +5,15 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { TranslateService } from '@ngx-translate/core';
 import { Subject, of, throwError } from 'rxjs';
 
+import { PortfolioContentService, SocialLink } from '@appcore/services/portfolio-content.service';
 import { ContactComponent } from './contact.component';
 import { ContactService } from './services/contact.service';
+
+const profileLinks: SocialLink[] = [
+  { label: 'GitHub', url: 'https://github.com/me', icon: 'github', external: true },
+  { label: 'LinkedIn', url: 'https://linkedin.com/in/me', icon: 'linkedin', external: true },
+  { label: 'Email', url: 'mailto:me@example.com', icon: 'mail', external: false }
+];
 
 @Pipe({ name: 'translate' })
 class TranslatePipeStub implements PipeTransform {
@@ -41,7 +48,8 @@ describe('ContactComponent', () => {
       declarations: [ContactComponent, TranslatePipeStub],
       providers: [
         { provide: TranslateService, useValue: translateService },
-        { provide: ContactService, useValue: contactService }
+        { provide: ContactService, useValue: contactService },
+        { provide: PortfolioContentService, useValue: { socialLinks: () => of(profileLinks) } }
       ]
     }).compileComponents();
 
@@ -85,6 +93,52 @@ describe('ContactComponent', () => {
     socialLinks.forEach((link) => {
       expect(link.getAttribute('aria-label')).toBeTruthy();
     });
+  });
+
+  it('should render the social links from the profile in order with their real URLs', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const links = Array.from(compiled.querySelectorAll('[data-testid="social-links"] a')) as HTMLAnchorElement[];
+
+    expect(links.map((link) => link.getAttribute('aria-label'))).toEqual(['GitHub', 'LinkedIn', 'Email']);
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      'https://github.com/me',
+      'https://linkedin.com/in/me',
+      'mailto:me@example.com'
+    ]);
+    expect(links.some((link) => link.getAttribute('href') === '#')).toBe(false);
+  });
+
+  it('should open web links in a new tab and keep mailto links in the same tab', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const [github, , email] = Array.from(
+      compiled.querySelectorAll('[data-testid="social-links"] a')
+    ) as HTMLAnchorElement[];
+
+    expect(github.getAttribute('target')).toBe('_blank');
+    expect(github.getAttribute('rel')).toBe('noopener noreferrer');
+    expect(email.getAttribute('target')).toBeNull();
+  });
+
+  it('should hide the social links block when the profile has no links or cannot be read', async () => {
+    for (const links of [of([] as SocialLink[]), throwError(() => new Error('offline'))]) {
+      TestBed.resetTestingModule();
+      await TestBed.configureTestingModule({
+        imports: [FormsModule, NoopAnimationsModule],
+        declarations: [ContactComponent, TranslatePipeStub],
+        providers: [
+          { provide: TranslateService, useValue: translateService },
+          { provide: ContactService, useValue: contactService },
+          { provide: PortfolioContentService, useValue: { socialLinks: () => links } }
+        ]
+      }).compileComponents();
+
+      const emptyFixture = TestBed.createComponent(ContactComponent);
+      emptyFixture.detectChanges();
+      const compiled = emptyFixture.nativeElement as HTMLElement;
+
+      expect(compiled.querySelector('[data-testid="social-links"]')).toBeNull();
+      expect(compiled.textContent).not.toContain('Contact.Information.Subtitle');
+    }
   });
 
   it('should send the message through the contact service and reset the form on success', () => {

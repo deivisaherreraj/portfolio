@@ -3,8 +3,9 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { trigger, transition, style, animate, state } from '@angular/animations';
 import { NgForm } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
-import { finalize } from 'rxjs';
+import { catchError, finalize, of } from 'rxjs';
 
+import { PortfolioContentService, SocialLink } from '@appcore/services/portfolio-content.service';
 import { Contact } from './models/contact.interface';
 import { ContactService } from './services/contact.service';
 
@@ -64,7 +65,11 @@ export class ContactComponent implements OnInit {
   submitStatus: SubmitStatus | null = null;
   submitMessage = '';
 
+  // Social links from the shared Supabase profile; the block is hidden while empty.
+  socialLinks: SocialLink[] = [];
+
   private readonly contactService = inject(ContactService);
+  private readonly content = inject(PortfolioContentService);
   private readonly destroyRef = inject(DestroyRef);
   private feedbackTimer?: ReturnType<typeof setTimeout>;
 
@@ -72,6 +77,14 @@ export class ContactComponent implements OnInit {
     readonly translate: TranslateService
   ) {
     this.destroyRef.onDestroy(() => clearTimeout(this.feedbackTimer));
+
+    this.content
+      .socialLinks()
+      .pipe(
+        catchError(() => of([] as SocialLink[])),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe((links) => (this.socialLinks = links));
   }
 
   ngOnInit(): void {
