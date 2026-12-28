@@ -41,6 +41,7 @@ El [PR #12](https://github.com/deivisaherreraj/portfolio/pull/12) incorporó la 
 | `.github/workflows/ci-portfolio.yml` | Ejecutar calidad y la matriz de política en PR y push a ambas ramas. Las acciones externas se fijan a commits y el token solo puede leer el contenido. |
 | `.github/workflows/origen-promocion.yml` | Incorporar la validación de nombre para `develop` sin alterar el criterio de promoción a `main`. |
 | `scripts/test-branch-policy.mjs` | Probar el shell exacto de ambos validadores y su separación por rama base. |
+| `scripts/write-public-config.mjs` | Escribir `assets/config/public-config.json` desde `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` después de cada build (`postbuild`). Rechaza claves secret o service_role. |
 | `netlify.toml` | Versionar comando y carpeta de publicación, instalar desde `bun.lock` sin modificarlo y alinear runtimes con CI, y reescribir las rutas de la SPA a `index.html`. No configura el enlace Git, dominios ni secretos. |
 | `docs/OPERACION_Y_DESPLIEGUE.md` | Documentar ramas, Netlify, verificación de la publicación y recuperación. |
 | `README.md` | Enlazar esta guía y alinear los ejemplos con Bun y Jest. |
@@ -74,6 +75,22 @@ Verificar en este proyecto, sin crear un duplicado:
 5. **Rutas de SPA:** `netlify.toml` reescribe `/*` a `/index.html` con estado `200`, sin `force`, para que un enlace directo o una recarga de una ruta Angular (por ejemplo `/projects` o `/project/1`) no devuelva el 404 de Netlify. Como no fuerza la regla, los archivos que existen se sirven tal cual. Las rutas desconocidas muestran la página 404 de la app con estado HTTP `200`. Probar enlaces directos y recarga de rutas Angular después de cada cambio de rutas. No usar esa regla para esconder archivos estáticos ausentes.
 
 La configuración no prueba que se haya publicado el último commit: la fuente de verdad es la ficha en **Deploys**, con su contexto, rama, SHA y estado.
+
+### Variables de entorno
+
+El contenido de Supabase (experiencia y enlaces sociales) necesita dos variables en **Project configuration > Environment variables**:
+
+| Variable | Valor | Contextos |
+| --- | --- | --- |
+| `SUPABASE_URL` | `https://<ref>.supabase.co` | Production, Deploy Previews, Branch deploys |
+| `SUPABASE_PUBLISHABLE_KEY` | Publishable key (`sb_publishable_…`) | Production, Deploy Previews, Branch deploys |
+
+- El script las lee durante el build. Si el plan permite elegir *scopes* (Pro o Enterprise), alcanza con **Builds**. En los demás planes, las variables quedan en todos los scopes por defecto.
+- **No** marcar *Contains secret values*. La publishable key llega al navegador por diseño, y el *secret scanning* de Netlify la encontraría en `public-config.json` y haría fallar el deploy.
+- Nunca cargar la secret ni la service_role: el build falla a propósito si recibe una.
+- Sin las variables el build no falla. El sitio se publica con el contenido de ejemplo y sin enlaces sociales.
+
+Para verificar después de un deploy, abrir `/assets/config/public-config.json` en el sitio: debe tener la URL y la clave. En la portada, la consola del navegador no debe mostrar errores y las solicitudes a `supabase.co` deben responder `200`.
 
 ## Procedimiento de promoción
 

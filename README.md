@@ -41,4 +41,20 @@ La experiencia profesional y los enlaces sociales se leen del proyecto de Supaba
 - **Experiencia:** tabla `public.experience`, filtrada por el sitio `portfolio` y `is_published = true`, ordenada por `order_index`. Guarda los textos en español e inglés (`role_es`/`role_en`, `period_es`/`period_en`, `description_es`/`description_en`). La migración está en `supabase/migrations/`.
 - **Enlaces sociales:** campo `profile.primary_socials`; se muestran los activos, ordenados por `priority`. Solo se aceptan URLs `https:`, `http:` y `mailto:`.
 
-`supabase.url` y `supabase.publishableKey` están configuradas en `src/environments/environment.ts` y `src/environments/environment.prod.ts`. Usar solo la publishable key, nunca la secret ni la service_role: viaja al navegador y Row Level Security decide qué puede leer. Mientras falte la clave, falle Supabase o no haya filas publicadas, la experiencia muestra las entradas de ejemplo de `src/app/app-core/data/education.ts` y el bloque de enlaces sociales no se muestra.
+### Configuración
+
+La URL y la clave **no se guardan en el repositorio**. Salen de dos variables de entorno:
+
+| Variable | Valor |
+| --- | --- |
+| `SUPABASE_URL` | URL del proyecto, por ejemplo `https://<ref>.supabase.co`. |
+| `SUPABASE_PUBLISHABLE_KEY` | Publishable key (`sb_publishable_…`). Nunca la secret ni la service_role. |
+
+`scripts/write-public-config.mjs` las escribe en `assets/config/public-config.json` y la app lee ese archivo al iniciar.
+
+- **Netlify:** el script corre solo después de `bun run build` (`postbuild`). Las variables se cargan en el proyecto de Netlify; ver la [guía de operación](docs/OPERACION_Y_DESPLIEGUE.md#variables-de-entorno).
+- **Local:** crear un `.env` en la raíz con las dos variables. `bun run start` genera `src/assets/config/public-config.json` antes de levantar el servidor. El `.env` y el JSON generado están en `.gitignore`.
+
+El script falla si recibe una clave secret o service_role, para que no llegue al navegador. La publishable key es pública por diseño: Row Level Security decide qué puede leer.
+
+Si faltan las variables, falla Supabase o no hay filas publicadas, la experiencia muestra las entradas de ejemplo de `src/app/app-core/data/education.ts` y el bloque de enlaces sociales no se muestra.

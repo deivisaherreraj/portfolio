@@ -1,20 +1,25 @@
-import { InjectionToken } from '@angular/core';
+import { InjectionToken, inject } from '@angular/core';
+import { Observable } from 'rxjs';
 
-import { environment } from '@appenv/environment';
+import { PublicConfigService } from './public-config.service';
 
 /**
  * Supabase Data API access for public portfolio content.
  * The publishable key is public by design (it ships to the browser); Row Level Security
- * decides what it can read. Never put a secret or service_role key here.
+ * decides what it can read. Never use a secret or service_role key here.
  */
 export interface SupabaseConfig {
   url: string;
   publishableKey: string;
 }
 
-export const SUPABASE_CONFIG = new InjectionToken<SupabaseConfig>('SUPABASE_CONFIG', {
+/**
+ * Supabase settings, resolved at runtime from the deployed public config file.
+ * The values come from the `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` deploy variables.
+ */
+export const SUPABASE_CONFIG = new InjectionToken<Observable<SupabaseConfig>>('SUPABASE_CONFIG', {
   providedIn: 'root',
-  factory: () => environment.supabase,
+  factory: () => inject(PublicConfigService).supabase(),
 });
 
 /** Slug of this site in the shared `public.sites` table. */

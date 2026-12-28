@@ -45,3 +45,9 @@ Thumbs.db
 
 # Supabase CLI local state
 supabase/.temp/
+
+# Public runtime config generated from SUPABASE_* variables (scripts/write-public-config.mjs)
+src/assets/config/public-config.json
+
+# Local environment variables
+.env

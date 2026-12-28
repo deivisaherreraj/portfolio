@@ -8,11 +8,6 @@ export const environment = {
     serviceId: 'service_mock',
     templateId: 'template_mock',
     publicKey: 'mock_public_key'
-  },
-  // Supabase Data API for public content (experience and social links).
-  // Use only the publishable key; never a secret or service_role key.
-  supabase: {
-    url: 'https://noksxdykzdfliayorqmu.supabase.co',
-    publishableKey: 'sb_publishable_rEPEakiCTSz6VCvkdBb8jA__PeJZLtN'
   }
+  // Supabase settings are not kept here: see `scripts/write-public-config.mjs`.
 };

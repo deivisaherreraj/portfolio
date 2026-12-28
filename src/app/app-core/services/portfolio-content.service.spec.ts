@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { of } from 'rxjs';
 
 import { PortfolioContentService } from './portfolio-content.service';
 import { SUPABASE_CONFIG, SupabaseConfig } from './supabase.config';
@@ -18,7 +19,7 @@ describe('PortfolioContentService', () => {
   function setup(supabaseConfig: SupabaseConfig): void {
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
-      providers: [{ provide: SUPABASE_CONFIG, useValue: supabaseConfig }]
+      providers: [{ provide: SUPABASE_CONFIG, useValue: of(supabaseConfig) }]
     });
     service = TestBed.inject(PortfolioContentService);
     http = TestBed.inject(HttpTestingController);

@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, map, throwError } from 'rxjs';
+import { Observable, map, switchMap, take, throwError } from 'rxjs';
 
 import { PORTFOLIO_SITE_SLUG, SUPABASE_CONFIG } from './supabase.config';
 
@@ -79,16 +79,21 @@ export class PortfolioContentService {
   }
 
   private get<T>(table: string, params: HttpParams): Observable<T> {
-    const { url, publishableKey } = this.config;
+    return this.config.pipe(
+      take(1),
+      switchMap(({ url, publishableKey }) => {
+        if (!url || !publishableKey) {
+          return throwError(
+            () => new Error('Supabase is not configured: set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY.')
+          );
+        }
 
-    if (!url || !publishableKey) {
-      return throwError(() => new Error('Supabase is not configured: set environment.supabase.'));
-    }
+        // Publishable keys are not JWTs: send them in the apikey header only.
+        const headers = new HttpHeaders({ apikey: publishableKey });
 
-    // Publishable keys are not JWTs: send them in the apikey header only.
-    const headers = new HttpHeaders({ apikey: publishableKey });
-
-    return this.http.get<T>(`${url}/rest/v1/${table}`, { headers, params });
+        return this.http.get<T>(`${url}/rest/v1/${table}`, { headers, params });
+      })
+    );
   }
 
   private toExperience(row: ExperienceRow): RemoteExperience {

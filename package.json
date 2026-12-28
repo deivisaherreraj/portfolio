@@ -5,8 +5,10 @@
   "license": "MIT",
   "scripts": {
     "ng": "ng",
+    "prestart": "node scripts/write-public-config.mjs src/assets/config",
     "start": "ng serve --open",
     "build": "ng build",
+    "postbuild": "node scripts/write-public-config.mjs dist/portfolio-frontend/assets/config",
     "build:prod": "npm run lint && ng build --configuration production",
     "build:produrl": "npm run lint && ng build --configuration production --base-href",
     "watch": "ng build --watch --configuration development",
