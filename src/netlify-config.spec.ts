@@ -10,6 +10,15 @@ describe('netlify.toml', () => {
     );
   });
 
+  it('writes the public runtime config into the published folder after every build', () => {
+    const { scripts } = JSON.parse(readFileSync(join(__dirname, '..', 'package.json'), 'utf8'));
+
+    // Netlify runs `bun run build`, which runs `postbuild` right after it.
+    expect(config).toContain('bun run build');
+    expect(scripts.postbuild).toBe('node scripts/write-public-config.mjs dist/portfolio-frontend/assets/config');
+    expect(config).toContain('publish = "dist/portfolio-frontend"');
+  });
+
   it('keeps the existing build command and publish directory', () => {
     expect(config).toContain(
       'command = "bun install --frozen-lockfile && bun run build --configuration production"'
