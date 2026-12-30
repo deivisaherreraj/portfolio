@@ -21,7 +21,9 @@ El build genera el sitio en `dist/portfolio-frontend`. Las pruebas unitarias vig
 
 ## Ramas y publicación
 
-`feature/<área>/<tema> → develop → main`. Abrir los PR de trabajo hacia `develop`; `main` es la rama de producción para Netlify. Para configurar Netlify, comprobar el SHA publicado o recuperar un despliegue, consultar la [guía de operación y despliegue](docs/OPERACION_Y_DESPLIEGUE.md).
+`feature/<área>/<tema> → develop → main`. Consultar la [política de ramas](docs/BRANCHING.md) para crear ramas, integrar PRs y promover cambios. Para configurar Netlify, comprobar el SHA publicado o recuperar un despliegue, consultar la [guía de operación y despliegue](docs/OPERACION_Y_DESPLIEGUE.md).
+
+Las [propuestas técnicas](docs/proposals/README.md) registran mejoras, informes de Radar, pruebas y decisiones aún no implementadas. No sustituyen la documentación operativa.
 
 ## Formulario de contacto (EmailJS)
 
