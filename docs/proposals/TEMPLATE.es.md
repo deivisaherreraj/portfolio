@@ -15,7 +15,7 @@ verification: null
 
 # Título de la propuesta
 
-> Plantilla: completar ID, título, fechas ISO entre comillas, SHA base y campos aplicables antes de abrir el PR documental. No registrar aprobaciones o resultados sin evidencia.
+> Plantilla: completar ID, título, fechas ISO entre comillas dobles, SHA base completo de 40 hexadecimales en minúsculas y campos aplicables antes de abrir el PR documental. No registrar aprobaciones o resultados sin evidencia. Registrar `reviewed_at` entre `created_at` y `updated_at`; el revisor y su fecha se registran juntos.
 
 ## 1. Contexto y versión analizada
 
@@ -45,6 +45,8 @@ verification: null
 - Comandos o escenarios reproducibles, resultado esperado y evidencia observada.
 - Marcar explícitamente las pruebas no ejecutadas o pendientes.
 - PR/commit, SHA integrado y resultados cuando existan.
+- Mantener `verification: null` si no se ejecutaron comprobaciones; en otro caso, usar una cadena de una línea entre comillas dobles: `"passed: <referencia de evidencia>"`, `"failed: <referencia de evidencia>"` o `"blocked: <referencia de evidencia>"`. Documentar comandos, fecha, resultado y evidencia real aquí o en el historial.
+- `verified` exige el SHA completo del commit integrado en `implementation_commit` y evidencia `passed:`. Si el SHA aún no se conoce antes de un squash, completar el estado mediante un PR documental posterior.
 
 ## 6. Riesgos y rollback
 
