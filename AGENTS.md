@@ -6,6 +6,7 @@ Portfolio web en Angular 16.2 con Node.js 22, Bun 1.5.0 y pruebas Jest. Leer [RE
 
 - Seguir [la política de ramas](docs/BRANCHING.md): `feature/<área>/<tema> → develop → main`. Preparar ramas desde el último `develop`; no publicar, fusionar ni promover automáticamente. No modificar configuración de Netlify ni credenciales sin autorización independiente.
 - Mantener el código, documentación operativa y comentarios pertinentes alineados con los cambios; no eliminar datos ni pruebas para ocultar fallos. No añadir secretos al repositorio público.
+- Mantener [README.md](README.md) como versión principal en inglés y [README.es.md](README.es.md) como su equivalente en español: actualizar ambos al cambiar funcionalidades, requisitos, comandos, enlaces o comportamiento; no describir funcionalidades de `develop` como desplegadas en `main` sin evidencia.
 - Desde la raíz, revisar los comandos oficiales del proyecto y ejecutar las pruebas relevantes:
 
 ```sh
