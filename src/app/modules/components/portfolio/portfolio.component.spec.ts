@@ -3,6 +3,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterTestingModule } from '@angular/router/testing';
 
+import { PROJECT_CATALOG } from '@appcore/data/projects';
+import { publishedFixtures, unpublishedFixture } from '@appcore/data/projects.fixture';
 import { PortfolioComponent } from './portfolio.component';
 import { ProjectStatusBadgeComponent } from './components/project-status-badge/project-status-badge.component';
 
@@ -20,7 +22,8 @@ describe('PortfolioComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [NoopAnimationsModule, RouterTestingModule],
-      declarations: [PortfolioComponent, ProjectStatusBadgeComponent, TranslatePipeStub]
+      declarations: [PortfolioComponent, ProjectStatusBadgeComponent, TranslatePipeStub],
+      providers: [{ provide: PROJECT_CATALOG, useValue: [...publishedFixtures, unpublishedFixture] }]
     }).compileComponents();
 
     fixture = TestBed.createComponent(PortfolioComponent);
@@ -56,6 +59,24 @@ describe('PortfolioComponent', () => {
     component.setFilter('Mobile');
 
     expect(component.filteredProjects().map((p) => p.id)).toEqual(['4']);
+  });
+
+  it('should hide unpublished samples and show a neutral empty state when no projects are published', () => {
+    component.projects.set([unpublishedFixture]);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(component.filteredProjects()).toEqual([]);
+    expect(compiled.textContent).toContain('FeaturedProjects.NoPublished');
+    expect(compiled.textContent).not.toContain(unpublishedFixture.title);
+    expect(compiled.querySelectorAll('a[target="_blank"]')).toHaveLength(0);
+  });
+
+  it('should show the no-match state when a category has no published projects', () => {
+    component.projects.set([publishedFixtures[0]]);
+    component.setFilter('Mobile');
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('FeaturedProjects.NoMatch');
   });
 
   it('should render only the first three projects for the featured grid', () => {

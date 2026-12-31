@@ -1,8 +1,14 @@
-import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { trigger, transition, style, animate, state, query, stagger } from '@angular/animations';
+import { TranslateService } from '@ngx-translate/core';
+import { catchError, combineLatest, map, of, startWith } from 'rxjs';
 
-import { experiences } from '@appcore/data/education';
-import { Experience } from './models/education.interface';
+import { PortfolioContentService, RemoteExperience } from '@appcore/services/portfolio-content.service';
+import { Language } from '@appcore/type/utils.type';
+import { ExperienceView } from './models/education.interface';
+
+type ExperienceState = 'loading' | 'ready' | 'empty' | 'unavailable';
 
 @Component({
   selector: 'app-education',
@@ -44,8 +50,37 @@ export class EducationComponent implements OnInit {
   // Estado para controlar la visibilidad del contenido
   inView = false;
 
-  // La matriz de datos se define como una propiedad de la clase
-  experiences: Experience[] = experiences;
+  // Entradas listas para mostrar, en el idioma activo
+  experiences: ExperienceView[] = [];
+  experienceState: ExperienceState = 'loading';
+
+  private readonly translate = inject(TranslateService);
+  private readonly content = inject(PortfolioContentService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  constructor() {
+    const language$ = this.translate.onLangChange.pipe(
+      map((event) => event.lang),
+      startWith(this.translate.currentLang || this.translate.defaultLang)
+    );
+
+    // Public Supabase rows are the source of truth. Never present sample employers
+    // or invented work history when no published data is available.
+    const remote$ = this.content.experiences().pipe(
+      map((entries): { entries: RemoteExperience[]; state: ExperienceState } => ({
+        entries,
+        state: entries.length ? 'ready' : 'empty',
+      })),
+      catchError(() => of({ entries: [], state: 'unavailable' as const }))
+    );
+
+    combineLatest([remote$, language$])
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(([remote, lang]) => {
+        this.experienceState = remote.state;
+        this.experiences = this.fromRemote(remote.entries, lang);
+      });
+  }
 
   ngOnInit(): void {
     // Configura IntersectionObserver para detectar cuando el elemento entra en la vista
@@ -62,4 +97,17 @@ export class EducationComponent implements OnInit {
     // Comienza a observar el elemento de la cuadrícula de experiencia
     observer.observe(this.experienceGrid.nativeElement);
   }
+
+  private fromRemote(remote: RemoteExperience[], lang: string): ExperienceView[] {
+    const language: Language = lang === 'en' ? 'en' : 'es';
+
+    return remote.map((entry) => ({
+      company: entry.company,
+      role: entry.role[language],
+      period: entry.period[language],
+      description: entry.description[language],
+      technologies: entry.technologies,
+    }));
+  }
+
 }

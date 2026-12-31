@@ -9,4 +9,5 @@ export const environment = {
     templateId: 'template_mock',
     publicKey: 'mock_public_key'
   }
+  // Supabase settings are not kept here: see `scripts/write-public-config.mjs`.
 };
