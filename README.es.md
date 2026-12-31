@@ -41,11 +41,12 @@ Angular 16.2 se encuentra fuera del soporte oficial. Las versiones de runtime an
 
 ## Desarrollo local
 
-Instalar Git, Node.js 22 y Bun 1.5.0 (versiones usadas por el CI actual) y clonar el repositorio:
+Instalar Git, Node.js 22 y Bun 1.5.0 (versiones usadas por el CI actual) y clonar el repositorio, cambiando a la rama de desarrollo documentada:
 
 ```sh
 git clone https://github.com/deivisaherreraj/portfolio.git
 cd portfolio
+git switch develop
 bun install --frozen-lockfile
 bun run start
 ```
