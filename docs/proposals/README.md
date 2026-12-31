@@ -9,6 +9,8 @@ Esta carpeta conserva propuestas evaluables y el historial de decisiones; no doc
 - `kind`: `radar` (versión/novedad), `improvement` (mejora), `test` (pruebas), `architecture` (diseño o refactor).
 - No incluir secretos, datos privados ni rutas locales sensibles en este repositorio público. Las fuentes deben ser verificables.
 
+- Si aporta valor, añadir un ejemplo visual en la sección 3.1 de la plantilla: boceto ASCII en un bloque `text`, diagrama o imagen aportada y autorizada con enlace relativo y texto alternativo. Explicar ubicación, interacción y estados; marcarlo como ilustrativo, con datos ficticios. No adjuntar capturas reales de cuentas, secretos ni datos privados; omitir la sección si no aplica. Un ejemplo visual no acredita implementación ni aceptación.
+
 ## Metadatos
 
 El bloque YAML inicial contiene exactamente las siguientes 12 claves, una vez
