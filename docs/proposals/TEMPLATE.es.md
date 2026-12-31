@@ -34,6 +34,16 @@ verification: null
 - Archivos previstos, dependencias, cambios fuera de alcance.
 - Estado de autorización (la propuesta no equivale a aprobación).
 
+### 3.1. Ejemplo visual (opcional)
+
+Si un ejemplo visual ayuda a entender el cambio, incluir un boceto ASCII en un bloque de código `text`, un diagrama o una captura/imagen aportada y autorizada, con ruta relativa al repositorio y texto alternativo. Describir ubicación, interacción, estados y límites del ejemplo. Si no aporta valor, omitir esta sección.
+
+Marcar expresamente el ejemplo como ilustrativo (no implementación ni evidencia de pruebas); utilizar datos ficticios, sin credenciales, datos privados, rutas locales sensibles ni cifras de cuentas reales.
+
+```text
+[Ejemplo visual ilustrativo: sustituir por un boceto pertinente u omitir]
+```
+
 ## 4. Plan de implementación
 
 1. Paso reversible y validación previa.
