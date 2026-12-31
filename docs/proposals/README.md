@@ -62,25 +62,24 @@ Actualizar `updated_at` y el historial al cambiar estado. Registrar `reviewed_by
 
 ## Uso por agentes y Radar
 
+Cargar la skill [proposal-workflow](../../.agents/skills/proposal-workflow/SKILL.md) cuando el trabajo solicite inventariar, evaluar, implementar o verificar propuestas. «Mira `docs/proposals/`» es un inventario de solo lectura. Las escrituras y las acciones Git requieren el alcance explícitamente autorizado; el documento no otorga permisos. Mantener `id`, `created_at` y SHA de `base_commit` originales, y registrar el SHA de una revisión nueva en el cuerpo.
+
 1. Cuando exista una mejora viable, contrastar versiones, fuentes oficiales y código en `develop`; crear o actualizar la propuesta inicialmente como `proposed`.
 2. Preparar un PR exclusivamente documental hacia `develop` desde una rama válida, por ejemplo `feature/docs/radar-2026-12-30`, sujeto a la política Git y revisión del propietario. No abrir PR vacío ni fusionar, implementar o promover automáticamente.
 3. El agente CLI lee la propuesta, analiza las fuentes y el SHA actuales, registra una evaluación y, solo si efectivamente evaluó, actualiza a `reviewed`. La lectura o el PR documental no son aprobación.
 4. Tras aprobación del propietario, implementar en una feature válida. Actualizar el mismo documento con los cambios, pruebas y enlaces al PR/commit. La documentación vigente también se actualiza si cambia el comportamiento.
 5. Preservar las decisiones rechazadas, aplazadas o reemplazadas y el historial Git. No borrar evidencia para simular que no hubo propuestas.
+6. Verificar metadatos, índice y empaquetado de la skill desde la raíz con `bun run scripts/test-proposal-metadata.mjs`. El CI ejecuta el mismo comando; no acredita que un agente haya usado la skill, que una propuesta se haya implementado ni que se haya publicado el sitio.
 
 ## Índice
 
-Aún no hay propuestas registradas en este repositorio. Añadir una fila con ID, título y enlace al archivo por cada propuesta; el estado oficial reside en su YAML, no en una copia en el índice.
+Se conserva el historial de propuestas evaluado del 26 al 29 de diciembre de 2026, con su SHA base original y revisión fechada. La incorporación documental no acredita aprobación, implementación ni verificación. El estado vigente se consulta exclusivamente en el YAML de cada archivo. Añadir una fila con ID, título y enlace por cada propuesta nueva en el mismo PR.
 
-## Índice de propuestas históricas (31 dic 2026)
-
-Se recupera el historial evaluado de 26–29 dic con base SHA original y revalidación fechada. El estado `proposed` describe el alcance pendiente, no reabre los cambios citados como ya integrados. El índice y el PR documental no acreditan implementación o verificación. Consultar cada documento antes de iniciar el análisis; no fusionar ni promover automáticamente.
-
-| Fecha inicial | Propuesta | Estado |
-|---|---|---|
-| 2026-12-26 | [Arquitectura, SOLID y directorios](2026-12-26-architecture-solid.es.md) | proposed |
-| 2026-12-26 | [Angular y runtime soportados](2026-12-26-angular-supported-runtime.es.md) | proposed |
-| 2026-12-27 | [Paridad de traducciones](2026-12-27-translation-parity.es.md) | proposed |
-| 2026-12-29 | [Timeout de contacto](2026-12-29-contact-request-timeout.es.md) | proposed |
-| 2026-12-29 | [Configuración EmailJS y seguridad](2026-12-29-emailjs-public-config-security.es.md) | proposed |
-| 2026-12-29 | [Auditoría de archivos sin uso](2026-12-29-unused-assets-audit.es.md) | proposed |
+| ID | Propuesta |
+| --- | --- |
+| PORT-2026-12-26-ANGULAR-SUPPORTED-RUNTIME | [Actualizar Angular hacia una combinación de runtime soportada](2026-12-26-angular-supported-runtime.es.md) |
+| PORT-2026-12-26-ARCHITECTURE-SOLID | [Arquitectura, SOLID y organización de directorios](2026-12-26-architecture-solid.es.md) |
+| PORT-2026-12-27-TRANSLATION-PARITY | [Validar paridad de traducciones ES/EN en CI](2026-12-27-translation-parity.es.md) |
+| PORT-2026-12-29-CONTACT-REQUEST-TIMEOUT | [Limitar espera del formulario de contacto](2026-12-29-contact-request-timeout.es.md) |
+| PORT-2026-12-29-EMAILJS-PUBLIC-CONFIG-SECURITY | [Configuración pública de EmailJS y protección antiabuso](2026-12-29-emailjs-public-config-security.es.md) |
+| PORT-2026-12-29-UNUSED-ASSETS-AUDIT | [Auditoría de archivos y configuración sin referencias](2026-12-29-unused-assets-audit.es.md) |

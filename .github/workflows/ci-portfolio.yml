@@ -40,6 +40,9 @@ jobs:
       - name: Verificar la política de ramas
         run: bun run scripts/test-branch-policy.mjs
 
+      - name: Verificar metadatos e índice de propuestas y skill
+        run: bun run scripts/test-proposal-metadata.mjs
+
       - name: Ejecutar ESLint
         run: bun run lint
 
