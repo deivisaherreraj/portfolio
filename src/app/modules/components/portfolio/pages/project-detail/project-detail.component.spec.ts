@@ -5,7 +5,8 @@ import { ActivatedRoute, Router, convertToParamMap } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { BehaviorSubject } from 'rxjs';
 
-import { projects } from '@appcore/data/projects';
+import { PROJECT_CATALOG } from '@appcore/data/projects';
+import { publishedFixtures, unpublishedFixture } from '@appcore/data/projects.fixture';
 import { AppPaths } from '@appcore/routing/app-paths';
 
 import { ProjectDetailComponent } from './project-detail.component';
@@ -24,12 +25,13 @@ describe('ProjectDetailComponent', () => {
   let paramMap$: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
 
   beforeEach(async () => {
-    paramMap$ = new BehaviorSubject(convertToParamMap({ id: String(projects[0].id) }));
+    paramMap$ = new BehaviorSubject(convertToParamMap({ id: String(publishedFixtures[0].id) }));
 
     await TestBed.configureTestingModule({
       imports: [NoopAnimationsModule, RouterTestingModule],
       declarations: [ProjectDetailComponent, TranslatePipeStub],
       providers: [
+        { provide: PROJECT_CATALOG, useValue: [...publishedFixtures, unpublishedFixture] },
         {
           provide: ActivatedRoute,
           useValue: { paramMap: paramMap$.asObservable() }
@@ -47,8 +49,8 @@ describe('ProjectDetailComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(component).toBeTruthy();
-    expect(component.project?.id).toBe(projects[0].id);
-    expect(compiled.textContent).toContain(projects[0].title);
+    expect(component.project?.id).toBe(publishedFixtures[0].id);
+    expect(compiled.textContent).toContain(publishedFixtures[0].title);
   });
 
   it('should show the 404 page without changing the URL when the project does not exist', () => {
@@ -58,6 +60,16 @@ describe('ProjectDetailComponent', () => {
     fixture.detectChanges();
 
     expect(component.project).toBeUndefined();
+    expect(navigateSpy).toHaveBeenCalledWith(`/${AppPaths.notFound}`, { skipLocationChange: true });
+  });
+
+  it('should reject a direct route to an unpublished sample', () => {
+    const navigateSpy = jest.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
+    paramMap$.next(convertToParamMap({ id: unpublishedFixture.id }));
+    fixture.detectChanges();
+
+    expect(component.project).toBeUndefined();
+    expect((fixture.nativeElement as HTMLElement).textContent).not.toContain(unpublishedFixture.title);
     expect(navigateSpy).toHaveBeenCalledWith(`/${AppPaths.notFound}`, { skipLocationChange: true });
   });
 

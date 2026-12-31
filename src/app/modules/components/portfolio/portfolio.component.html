@@ -12,7 +12,7 @@
     </div>
 
     <!-- Filtros -->
-    <div class="flex flex-wrap justify-center gap-3 mb-12"
+    <div *ngIf="publishedProjects().length" class="flex flex-wrap justify-center gap-3 mb-12"
       [class.opacity-100]="filtersInView"
       [class.translate-y-0]="filtersInView"
       [class.opacity-0]="!filtersInView"
@@ -35,6 +35,9 @@
       [class.translate-y-0]="gridInView" [class.opacity-0]="!gridInView"
       [class.translate-y-10]="!gridInView"
       class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <p *ngIf="!filteredProjects().length" class="col-span-full text-center text-zinc-400" role="status">
+        {{ (publishedProjects().length ? 'FeaturedProjects.NoMatch' : 'FeaturedProjects.NoPublished') | translate }}
+      </p>
       <!-- Contenedor para la animación escalonada -->
       <div [@listStagger]="filteredProjects().length" class="contents">
         <!-- Itera sobre el array de proyectos con *ngFor -->

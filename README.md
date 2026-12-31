@@ -22,9 +22,9 @@ Responsive personal portfolio of Deivis Herrera Julio. Built with Angular, it pr
 
 - Contact form integration with EmailJS REST; live delivery requires real public identifiers and account configuration.
 
-- On `develop`, optional experience and social links from Supabase's Data API, with local fallback content when unavailable.
+- On `develop`, optional experience and social links from Supabase's Data API, with honest loading, empty and unavailable states rather than example work history.
 
-> The default branch (`main`) serves production. The current development branch (`develop`) includes additional Supabase and documentation features; CI or a successful preview alone does not prove they are published. The built-in project catalog includes demonstration entries and placeholder URLs, not a claim that those projects are live.
+> The default branch (`main`) serves production. The current development branch (`develop`) includes additional Supabase and documentation features; CI or a successful preview alone does not prove they are published. Only explicitly published projects are displayed. The previous demonstration catalog has been removed from runtime; no real entries have yet been approved for this catalog. The CV link stays hidden until an authorized resource is available.
 
 ## Tech stack
 
@@ -52,7 +52,7 @@ bun install --frozen-lockfile
 bun run start
 ```
 
-Open [http://localhost:4200/](http://localhost:4200/). No service credentials are required to explore the local UI and fallback content. The contact form does not send successfully with mock identifiers.
+Open [http://localhost:4200/](http://localhost:4200/). No service credentials are required to explore the local UI and its publication-state messages. The contact form does not send successfully with mock identifiers.
 
 ## Configuration
 
@@ -68,7 +68,7 @@ Optional public content uses the shared Supabase project: published experience r
 
 The `prestart` and `postbuild` hooks run [the public-config generator](scripts/write-public-config.mjs) to produce `assets/config/public-config.json`. The generated configuration is delivered to the browser and is public by design; enforce narrow read permissions with Row Level Security. Never place private credentials in it. The local `.env` and generated source JSON are ignored by Git.
 
-Without configuration, on experience-query errors, or when there are no published experience rows, the timeline falls back to sample entries. Separately, the social link area stays hidden if no valid links are returned or the social-link query fails. See [the deployment guide](docs/OPERACION_Y_DESPLIEGUE.md#variables-de-entorno) for Netlify build contexts.
+Without configuration, on experience-query errors, or when there are no published experience rows, the timeline shows a localized unavailable or empty state, without invented employers. Separately, the social link area stays hidden if no valid links are returned or the social-link query fails. See [the deployment guide](docs/OPERACION_Y_DESPLIEGUE.md#variables-de-entorno) for Netlify build contexts.
 
 <a id="formulario-de-contacto-emailjs"></a>
 ### Contact form (EmailJS)
@@ -99,7 +99,7 @@ docs/                          # Operational documentation and proposals
 supabase/migrations/           # Published experience migration (develop)
 ```
 
-The Angular router handles `/`, `/projects`, `/project/:id` and the application error page. The legacy `/project` path redirects to `/projects`.
+The Angular router handles `/`, `/projects`, `/project/:id` and the application error page. The legacy `/project` path redirects to `/projects`; unpublished or unknown project IDs show the application 404 rather than placeholder details. Real project records require an explicit `isPublished: true` decision; placeholder/example and unsafe links are omitted.
 
 ## Checks and build
 

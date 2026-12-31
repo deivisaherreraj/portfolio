@@ -54,11 +54,13 @@
   },
   "FeaturedProjects": {
     "Title": "Featured Projects",
-    "Description": "Here are some of my recent projects. Each presented unique challenges and opportunities to learn and grow.",
+    "Description": "Selected projects are presented here when their details are ready to share.",
     "ViewDetails": "View Details",
     "ViewMore": "View More Projects",
     "AllProjects": "All Projects",
-    "AllProjectsDescription": "Explore my complete collection of projects. Each represents a unique challenge and an opportunity for professional growth.",
+    "AllProjectsDescription": "Browse the project information that is currently published.",
+    "NoPublished": "Project details have not been published here yet.",
+    "NoMatch": "No published projects match this category.",
     "FilterCategories": {
       "All": "All",
       "Frontend": "Front-End",
@@ -94,24 +96,9 @@
   },
   "ProfessionalExperience": {
     "Title": "Professional Experience",
-    "DownloadCV": "Download Full CV",
-    "Items": {
-      "Experience1": {
-        "Role": "Senior Software Engineer",
-        "Period": "2020 - Present",
-        "Description": "Led development of an enterprise SaaS platform, managing a team of 6 engineers. Implemented a microservices architecture that improved system reliability by 40% and reduced deployment time by 60%."
-      },
-      "Experience2": {
-        "Role": "Full Stack Developer",
-        "Period": "2017 - 2020",
-        "Description": "Developed responsive web applications for clients in the finance and healthcare sectors. Created a patient management system that streamlined operations for 12 medical facilities."
-      },
-      "Experience3": {
-        "Role": "Frontend Developer",
-        "Period": "2015 - 2017",
-        "Description": "Designed and implemented user interfaces for e-commerce and marketing websites. Collaborated with UX designers to create intuitive, accessible web experiences."
-      }
-    }
+    "Loading": "Loading published experience…",
+    "Empty": "Professional experience details have not been published here yet.",
+    "Unavailable": "Professional experience details are temporarily unavailable."
   },
   "Contact": {
     "Title": "Let's talk!",

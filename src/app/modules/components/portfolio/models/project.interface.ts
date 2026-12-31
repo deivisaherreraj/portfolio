@@ -7,6 +7,8 @@ export type ProjectStatus = (typeof PROJECT_STATUSES)[number];
 
 export interface Project {
   id: string;
+  /** Explicit publication decision; examples and unreviewed entries are never exposed. */
+  isPublished: boolean;
   title: string;
   description: string;
   image: string;

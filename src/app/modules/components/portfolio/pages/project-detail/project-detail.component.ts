@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { trigger, transition, style, animate } from '@angular/animations';
 
-import { projects } from '@appcore/data/projects';
+import { PROJECT_CATALOG, publishedProjects } from '@appcore/data/projects';
 import { AppPaths, PROJECTS_SECTION_FRAGMENT } from '@appcore/routing/app-paths';
 import { Project } from '../../models/project.interface';
 
@@ -24,6 +24,7 @@ export class ProjectDetailComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly catalog = inject(PROJECT_CATALOG);
 
   /** Home page section the back link returns to, like design A. */
   readonly projectsFragment = PROJECTS_SECTION_FRAGMENT;
@@ -35,7 +36,7 @@ export class ProjectDetailComponent implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(params => {
         const id = params.get('id');
-        this.project = projects.find(p => p.id === id);
+        this.project = publishedProjects(this.catalog).find(p => p.id === id);
 
         if (!this.project) {
           // Render the 404 page while keeping the requested URL visible.

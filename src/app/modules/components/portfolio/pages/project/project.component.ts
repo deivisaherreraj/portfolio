@@ -1,7 +1,7 @@
-import { Component, ChangeDetectionStrategy, Input, computed, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Input, computed, signal, inject } from '@angular/core';
 import { trigger, transition, style, animate, query, stagger } from '@angular/animations';
 
-import { projects } from '@appcore/data/projects';
+import { PROJECT_CATALOG, publishedProjects } from '@appcore/data/projects';
 import { AppPaths } from '@appcore/routing/app-paths';
 import { FilterCategory } from '@appcore/type/utils.type';
 import { Project } from '../../models/project.interface';
@@ -50,8 +50,18 @@ import { Project } from '../../models/project.interface';
   ],
 })
 export class ProjectComponent {
-  /** Si los pasas desde fuera, reemplazan a los default */
-  @Input() projects: Project[] = projects;
+  private readonly catalog = signal<readonly Project[]>(inject(PROJECT_CATALOG));
+
+  /** Si los pasas desde fuera, reemplazan a los default; los cambios recalculan los filtros. */
+  @Input() set projects(value: readonly Project[]) {
+    this.catalog.set(value);
+  }
+
+  get projects(): readonly Project[] {
+    return this.catalog();
+  }
+
+  readonly publishedProjects = computed(() => publishedProjects(this.catalog()));
 
   readonly projectDetailBase = `/${AppPaths.project}`;
 
@@ -62,8 +72,8 @@ export class ProjectComponent {
 
   readonly filteredProjects = computed(() => {
     const filter = this.activeFilter();
-    if (filter === 'All') return this.projects;
-    return this.projects.filter(p => p.category.includes(filter));
+    if (filter === 'All') return this.publishedProjects();
+    return this.publishedProjects().filter(p => p.category.includes(filter));
   });
 
   setActiveFilter(cat: FilterCategory) {
