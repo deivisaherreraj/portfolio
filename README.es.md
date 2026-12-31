@@ -66,7 +66,7 @@ El contenido público opcional usa el proyecto de Supabase compartido: filas de 
 
 Los hooks `prestart` y `postbuild` ejecutan [el generador de configuración pública](scripts/write-public-config.mjs) para producir `assets/config/public-config.json`. La configuración llega al navegador y es pública por diseño; limitar los permisos de lectura con Row Level Security. Nunca incluir credenciales privadas. El `.env` local y el JSON generado en el código fuente están ignorados por Git.
 
-Si falta configuración, ocurre un error o no hay filas publicadas disponibles, la experiencia vuelve a entradas de ejemplo y el bloque de enlaces sociales se oculta. Consultar [la guía de despliegue](docs/OPERACION_Y_DESPLIEGUE.md#variables-de-entorno) para los contextos de build de Netlify.
+Si falta configuración, falla la consulta de experiencia o no hay filas de experiencia publicadas, la cronología vuelve a entradas de ejemplo. Independientemente, el bloque de enlaces sociales permanece oculto cuando no hay enlaces válidos o falla su consulta. Consultar [la guía de despliegue](docs/OPERACION_Y_DESPLIEGUE.md#variables-de-entorno) para los contextos de build de Netlify.
 
 ### Formulario de contacto (EmailJS)
 

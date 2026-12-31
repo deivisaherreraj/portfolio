@@ -67,7 +67,7 @@ Optional public content uses the shared Supabase project: published experience r
 
 The `prestart` and `postbuild` hooks run [the public-config generator](scripts/write-public-config.mjs) to produce `assets/config/public-config.json`. The generated configuration is delivered to the browser and is public by design; enforce narrow read permissions with Row Level Security. Never place private credentials in it. The local `.env` and generated source JSON are ignored by Git.
 
-Without configuration, on errors, or when published rows are unavailable, the experience timeline falls back to sample entries and the social link area is hidden. See [the deployment guide](docs/OPERACION_Y_DESPLIEGUE.md#variables-de-entorno) for Netlify build contexts.
+Without configuration, on experience-query errors, or when there are no published experience rows, the timeline falls back to sample entries. Separately, the social link area stays hidden if no valid links are returned or the social-link query fails. See [the deployment guide](docs/OPERACION_Y_DESPLIEGUE.md#variables-de-entorno) for Netlify build contexts.
 
 <a id="formulario-de-contacto-emailjs"></a>
 ### Contact form (EmailJS)
