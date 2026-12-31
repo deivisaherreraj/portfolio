@@ -71,3 +71,16 @@ Actualizar `updated_at` y el historial al cambiar estado. Registrar `reviewed_by
 ## Índice
 
 Aún no hay propuestas registradas en este repositorio. Añadir una fila con ID, título y enlace al archivo por cada propuesta; el estado oficial reside en su YAML, no en una copia en el índice.
+
+## Índice de propuestas históricas (31 dic 2026)
+
+Se recupera el historial evaluado de 26–29 dic con base SHA original y revalidación fechada. El estado `proposed` describe el alcance pendiente, no reabre los cambios citados como ya integrados. El índice y el PR documental no acreditan implementación o verificación. Consultar cada documento antes de iniciar el análisis; no fusionar ni promover automáticamente.
+
+| Fecha inicial | Propuesta | Estado |
+|---|---|---|
+| 2026-12-26 | [Arquitectura, SOLID y directorios](2026-12-26-architecture-solid.es.md) | proposed |
+| 2026-12-26 | [Angular y runtime soportados](2026-12-26-angular-supported-runtime.es.md) | proposed |
+| 2026-12-27 | [Paridad de traducciones](2026-12-27-translation-parity.es.md) | proposed |
+| 2026-12-29 | [Timeout de contacto](2026-12-29-contact-request-timeout.es.md) | proposed |
+| 2026-12-29 | [Configuración EmailJS y seguridad](2026-12-29-emailjs-public-config-security.es.md) | proposed |
+| 2026-12-29 | [Auditoría de archivos sin uso](2026-12-29-unused-assets-audit.es.md) | proposed |
