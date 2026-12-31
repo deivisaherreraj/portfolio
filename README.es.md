@@ -22,9 +22,9 @@ Portafolio personal adaptable de Deivis Herrera Julio. Desarrollado con Angular,
 
 - Integración del formulario de contacto con EmailJS REST; el envío real requiere identificadores públicos y configuración de la cuenta.
 
-- En `develop`, contenido opcional de experiencia y enlaces sociales desde la Data API de Supabase, con contenido local alternativo si no está disponible.
+- En `develop`, contenido opcional de experiencia y enlaces sociales desde la Data API de Supabase, con estados honestos de carga, vacío o indisponibilidad en lugar de experiencia inventada.
 
-> La rama predeterminada (`main`) corresponde a producción. La rama de desarrollo actual (`develop`) incluye funciones adicionales de Supabase y documentación; el CI o una preview correcta no demuestran por sí solos que estén publicados. El catálogo interno de proyectos contiene entradas demostrativas y URLs de ejemplo, no una afirmación de que esos proyectos estén en línea.
+> La rama predeterminada (`main`) corresponde a producción. La rama de desarrollo actual (`develop`) incluye funciones adicionales de Supabase y documentación; el CI o una preview correcta no demuestran por sí solos que estén publicados. Solo se muestran proyectos publicados explícitamente. El catálogo anterior de demostración se retiró del runtime; todavía no se han aprobado entradas reales para este catálogo. El enlace al CV permanece oculto hasta disponer de un recurso autorizado.
 
 ## Tecnologías
 
@@ -51,7 +51,7 @@ bun install --frozen-lockfile
 bun run start
 ```
 
-Abrir [http://localhost:4200/](http://localhost:4200/). No se necesitan credenciales de servicios para explorar la interfaz local y su contenido alternativo. El formulario de contacto no envía correctamente con los identificadores de prueba.
+Abrir [http://localhost:4200/](http://localhost:4200/). No se necesitan credenciales de servicios para explorar la interfaz local y sus mensajes de publicación. El formulario de contacto no envía correctamente con los identificadores de prueba.
 
 ## Configuración
 
@@ -67,7 +67,7 @@ El contenido público opcional usa el proyecto de Supabase compartido: filas de 
 
 Los hooks `prestart` y `postbuild` ejecutan [el generador de configuración pública](scripts/write-public-config.mjs) para producir `assets/config/public-config.json`. La configuración llega al navegador y es pública por diseño; limitar los permisos de lectura con Row Level Security. Nunca incluir credenciales privadas. El `.env` local y el JSON generado en el código fuente están ignorados por Git.
 
-Si falta configuración, falla la consulta de experiencia o no hay filas de experiencia publicadas, la cronología vuelve a entradas de ejemplo. Independientemente, el bloque de enlaces sociales permanece oculto cuando no hay enlaces válidos o falla su consulta. Consultar [la guía de despliegue](docs/OPERACION_Y_DESPLIEGUE.md#variables-de-entorno) para los contextos de build de Netlify.
+Si falta configuración, falla la consulta de experiencia o no hay filas de experiencia publicadas, la cronología muestra un estado vacío o de indisponibilidad localizado, sin empresas inventadas. Independientemente, el bloque de enlaces sociales permanece oculto cuando no hay enlaces válidos o falla su consulta. Consultar [la guía de despliegue](docs/OPERACION_Y_DESPLIEGUE.md#variables-de-entorno) para los contextos de build de Netlify.
 
 ### Formulario de contacto (EmailJS)
 
@@ -97,7 +97,7 @@ docs/                          # Documentación operativa y propuestas
 supabase/migrations/           # Migración de experiencia publicada (develop)
 ```
 
-El router Angular gestiona `/`, `/projects`, `/project/:id` y la página de error. La ruta histórica `/project` redirige a `/projects`.
+El router Angular gestiona `/`, `/projects`, `/project/:id` y la página de error. La ruta histórica `/project` redirige a `/projects`; los IDs no publicados o desconocidos muestran el 404 de la aplicación en vez de detalles ficticios. Las entradas reales necesitan una decisión explícita `isPublished: true`; se omiten los enlaces de ejemplo, placeholders e inseguros.
 
 ## Calidad y compilación
 

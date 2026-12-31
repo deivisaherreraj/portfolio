@@ -2,12 +2,13 @@ import { Component, OnInit, ElementRef, ViewChild, DestroyRef, inject } from '@a
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { trigger, transition, style, animate, state, query, stagger } from '@angular/animations';
 import { TranslateService } from '@ngx-translate/core';
-import { Observable, catchError, combineLatest, map, of, startWith, switchMap } from 'rxjs';
+import { catchError, combineLatest, map, of, startWith } from 'rxjs';
 
-import { experiences } from '@appcore/data/education';
 import { PortfolioContentService, RemoteExperience } from '@appcore/services/portfolio-content.service';
 import { Language } from '@appcore/type/utils.type';
 import { ExperienceView } from './models/education.interface';
+
+type ExperienceState = 'loading' | 'ready' | 'empty' | 'unavailable';
 
 @Component({
   selector: 'app-education',
@@ -51,6 +52,7 @@ export class EducationComponent implements OnInit {
 
   // Entradas listas para mostrar, en el idioma activo
   experiences: ExperienceView[] = [];
+  experienceState: ExperienceState = 'loading';
 
   private readonly translate = inject(TranslateService);
   private readonly content = inject(PortfolioContentService);
@@ -62,16 +64,22 @@ export class EducationComponent implements OnInit {
       startWith(this.translate.currentLang || this.translate.defaultLang)
     );
 
-    // Supabase is the source of truth; the bundled sample entries are the fallback
-    // when it is not configured, fails, or has no published rows yet.
-    const remote$ = this.content.experiences().pipe(catchError(() => of([] as RemoteExperience[])));
+    // Public Supabase rows are the source of truth. Never present sample employers
+    // or invented work history when no published data is available.
+    const remote$ = this.content.experiences().pipe(
+      map((entries): { entries: RemoteExperience[]; state: ExperienceState } => ({
+        entries,
+        state: entries.length ? 'ready' : 'empty',
+      })),
+      catchError(() => of({ entries: [], state: 'unavailable' as const }))
+    );
 
     combineLatest([remote$, language$])
-      .pipe(
-        switchMap(([remote, lang]) => (remote.length ? of(this.fromRemote(remote, lang)) : this.fromBundled())),
-        takeUntilDestroyed(this.destroyRef)
-      )
-      .subscribe((entries) => (this.experiences = entries));
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(([remote, lang]) => {
+        this.experienceState = remote.state;
+        this.experiences = this.fromRemote(remote.entries, lang);
+      });
   }
 
   ngOnInit(): void {
@@ -102,21 +110,4 @@ export class EducationComponent implements OnInit {
     }));
   }
 
-  private fromBundled(): Observable<ExperienceView[]> {
-    const keys = experiences.flatMap(({ key }) =>
-      ['Role', 'Period', 'Description'].map((field) => `ProfessionalExperience.Items.${key}.${field}`)
-    );
-
-    return this.translate.get(keys).pipe(
-      map((texts: Record<string, string>) =>
-        experiences.map(({ key, company, technologies }) => ({
-          company,
-          role: texts[`ProfessionalExperience.Items.${key}.Role`],
-          period: texts[`ProfessionalExperience.Items.${key}.Period`],
-          description: texts[`ProfessionalExperience.Items.${key}.Description`],
-          technologies,
-        }))
-      )
-    );
-  }
 }

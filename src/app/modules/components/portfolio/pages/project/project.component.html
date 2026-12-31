@@ -26,7 +26,7 @@
         </div>
 
         <!-- Botones de filtro -->
-        <div @fadeSlideIn class="flex flex-wrap justify-center gap-3 mb-12" [@fadeSlideIn]>
+        <div *ngIf="publishedProjects().length" @fadeSlideIn class="flex flex-wrap justify-center gap-3 mb-12" [@fadeSlideIn]>
             <button *ngFor="let category of filterCategories" (click)="setActiveFilter(category)"
                 class="px-6 py-2 rounded-full font-medium transition-all"
                 [ngClass]="isActive(category) ? 'bg-primary-500 text-white shadow-lg shadow-primary-500/50' : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'"
@@ -39,6 +39,9 @@
         <!-- La clave (key) equivalente: *ngIf con binding al filtro para forzar swap -->
         <div *ngIf="true" [@gridSwap]>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" @staggerList>
+                <p *ngIf="!filteredProjects().length" class="col-span-full text-center text-zinc-400" role="status">
+                    {{ (publishedProjects().length ? 'FeaturedProjects.NoMatch' : 'FeaturedProjects.NoPublished') | translate }}
+                </p>
                 <div *ngFor="let project of filteredProjects(); trackBy: trackById"
                     class="bg-zinc-800 rounded-xl overflow-hidden hover:shadow-lg hover:shadow-primary-500/10 transition-shadow card-item">
                     <div class="h-48 overflow-hidden relative">

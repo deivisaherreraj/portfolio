@@ -1,7 +1,7 @@
-import { Component, OnInit, ElementRef, ViewChild, ChangeDetectionStrategy, NgZone, computed, signal, ChangeDetectorRef, AfterViewInit } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild, ChangeDetectionStrategy, NgZone, computed, signal, ChangeDetectorRef, AfterViewInit, inject } from '@angular/core';
 import { trigger, transition, style, animate, state, query, stagger } from '@angular/animations';
 
-import { projects } from '@appcore/data/projects';
+import { PROJECT_CATALOG, publishedProjects } from '@appcore/data/projects';
 import { AppPaths } from '@appcore/routing/app-paths';
 import { FilterCategory } from '@appcore/type/utils.type';
 import { Project } from './models/project.interface';
@@ -62,15 +62,16 @@ export class PortfolioComponent implements OnInit, AfterViewInit {
   readonly activeFilter = signal<FilterCategory>('All');
 
   // La matriz de proyectos se define como una propiedad de la clase
-  readonly projects = signal<Project[]>(projects);
+  readonly projects = signal<readonly Project[]>(inject(PROJECT_CATALOG));
+  readonly publishedProjects = computed(() => publishedProjects(this.projects()));
 
   // Equivalente a filteredProjects de React
   // Filter first, then keep the first three matches (same as design A).
   readonly filteredProjects = computed(() => {
     const filter = this.activeFilter();
     const matches = filter === 'All'
-      ? this.projects()
-      : this.projects().filter(p => p.category.includes(filter));
+      ? this.publishedProjects()
+      : this.publishedProjects().filter(p => p.category.includes(filter));
     return matches.slice(0, 3);
   });
 

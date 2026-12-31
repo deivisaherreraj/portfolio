@@ -2,9 +2,8 @@ import { EventEmitter, Pipe, PipeTransform } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
-import { Observable, of, throwError } from 'rxjs';
+import { Observable, Subject, of, throwError } from 'rxjs';
 
-import { experiences as bundledExperiences } from '@appcore/data/education';
 import { PortfolioContentService, RemoteExperience } from '@appcore/services/portfolio-content.service';
 import { EducationComponent } from './education.component';
 
@@ -33,9 +32,7 @@ describe('EducationComponent', () => {
     const translate = {
       currentLang: 'es',
       defaultLang: 'es',
-      onLangChange,
-      // Return each key as its own translation so the fallback texts are traceable.
-      get: jest.fn((keys: string[]) => of(Object.fromEntries(keys.map((key) => [key, key]))))
+      onLangChange
     };
 
     await TestBed.configureTestingModule({
@@ -61,7 +58,8 @@ describe('EducationComponent', () => {
     const compiled = await render(of([]));
 
     expect(compiled.textContent).toContain('ProfessionalExperience.Title');
-    expect(compiled.textContent).toContain('ProfessionalExperience.DownloadCV');
+    expect(compiled.querySelector('a[href="#"]')).toBeNull();
+    expect(compiled.textContent).not.toContain('ProfessionalExperience.DownloadCV');
   });
 
   it('should render the Supabase experience in the active language', async () => {
@@ -86,21 +84,36 @@ describe('EducationComponent', () => {
     expect(compiled.textContent).not.toContain('Desarrollador');
   });
 
-  it('should fall back to the bundled entries when Supabase has no published rows', async () => {
+  it('should show a neutral empty state, not invented experience, when nothing is published', async () => {
     const compiled = await render(of([]));
-    const [first] = bundledExperiences;
 
-    expect(cards(compiled)).toHaveLength(bundledExperiences.length);
-    expect(compiled.textContent).toContain(`ProfessionalExperience.Items.${first.key}.Role`);
-    expect(compiled.textContent).toContain(`ProfessionalExperience.Items.${first.key}.Period`);
-    expect(compiled.textContent).toContain(`ProfessionalExperience.Items.${first.key}.Description`);
-    expect(compiled.textContent).toContain(first.company);
+    expect(component.experienceState).toBe('empty');
+    expect(cards(compiled)).toHaveLength(0);
+    expect(compiled.textContent).toContain('ProfessionalExperience.Empty');
+    expect(compiled.textContent).not.toMatch(/Tech Innovations Inc\.|Digital Solutions Group|Creative Web Agency/);
+    expect(compiled.querySelector('a[href="#"]')).toBeNull();
   });
 
-  it('should fall back to the bundled entries when Supabase fails', async () => {
+  it('should show an unavailable state rather than sample experience when Supabase fails', async () => {
     const compiled = await render(throwError(() => new Error('offline')));
 
-    expect(component.experiences).toHaveLength(bundledExperiences.length);
-    expect(cards(compiled)).toHaveLength(bundledExperiences.length);
+    expect(component.experienceState).toBe('unavailable');
+    expect(component.experiences).toEqual([]);
+    expect(cards(compiled)).toHaveLength(0);
+    expect(compiled.textContent).toContain('ProfessionalExperience.Unavailable');
+  });
+
+  it('should show a loading state until published rows arrive', async () => {
+    const remote = new Subject<RemoteExperience[]>();
+    const compiled = await render(remote);
+
+    expect(component.experienceState).toBe('loading');
+    expect(compiled.textContent).toContain('ProfessionalExperience.Loading');
+    remote.next([remoteEntry]);
+    fixture.detectChanges();
+
+    expect(component.experienceState).toBe('ready');
+    expect(cards(compiled)).toHaveLength(1);
+    expect(compiled.textContent).not.toContain('ProfessionalExperience.Loading');
   });
 });

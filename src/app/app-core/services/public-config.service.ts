@@ -19,7 +19,7 @@ export class PublicConfigService {
 
   private readonly supabase$ = this.http.get<unknown>(PUBLIC_CONFIG_URL).pipe(
     map((body) => toSupabaseConfig(body)),
-    // A missing or unreadable file means "not configured": the site keeps its fallback content.
+    // A missing or unreadable file means "not configured": public experience and social links remain unavailable rather than displaying sample data.
     catchError(() => of(NOT_CONFIGURED)),
     shareReplay({ bufferSize: 1, refCount: false })
   );

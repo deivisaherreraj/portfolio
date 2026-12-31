@@ -9,8 +9,17 @@
     </div>
     <div #experienceGrid [class.opacity-100]="inView" [class.translate-y-0]="inView" [class.opacity-0]="!inView"
       [class.translate-y-10]="!inView" class="relative transition-all duration-1000 ease-out">
-      <!-- Línea de tiempo -->
-      <div class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 h-full w-1 bg-zinc-700"></div>
+      <p *ngIf="experienceState === 'loading'" class="text-center text-zinc-400" role="status">
+        {{ 'ProfessionalExperience.Loading' | translate }}
+      </p>
+      <p *ngIf="experienceState === 'empty'" class="text-center text-zinc-400" role="status">
+        {{ 'ProfessionalExperience.Empty' | translate }}
+      </p>
+      <p *ngIf="experienceState === 'unavailable'" class="text-center text-zinc-400" role="status">
+        {{ 'ProfessionalExperience.Unavailable' | translate }}
+      </p>
+      <!-- Línea de tiempo (solo con experiencia publicada) -->
+      <div *ngIf="experiences.length" class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 h-full w-1 bg-zinc-700"></div>
       <!-- Contenedor para la animación escalonada -->
       <div [@listStagger]="experiences.length">
         <!-- Iteración sobre el array de experiencias con *ngFor -->
@@ -46,17 +55,6 @@
         </div>
       </div>
     </div>
-    <div class="text-center mt-12">
-      <a href="#"
-        class="bg-primary-500 hover:bg-primary-600 text-white px-6 py-3 rounded-full inline-flex items-center space-x-2 transition-transform duration-300 transform hover:scale-105 active:scale-95 cursor-pointer">
-        <span>{{ 'ProfessionalExperience.DownloadCV' | translate }}</span>
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-          class="lucide lucide-arrow-right" aria-hidden="true" data-id="element-197">
-          <path d="M5 12h14"></path>
-          <path d="m12 5 7 7-7 7"></path>
-        </svg>
-      </a>
-    </div>
+    <!-- Publicar el enlace al CV únicamente cuando exista un recurso autorizado. -->
   </div>
 </section>
