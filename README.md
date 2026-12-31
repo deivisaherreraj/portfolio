@@ -12,6 +12,7 @@ bun run start
 La aplicación local se sirve en `http://localhost:4200/`. Para reproducir los checks de GitHub, usar las versiones indicadas en [Operación y despliegue](docs/OPERACION_Y_DESPLIEGUE.md).
 
 ```sh
+bun run scripts/test-proposal-metadata.mjs
 bun run lint
 bun run test --ci --runInBand
 bun run build --configuration production
@@ -23,7 +24,7 @@ El build genera el sitio en `dist/portfolio-frontend`. Las pruebas unitarias vig
 
 `feature/<área>/<tema> → develop → main`. Consultar la [política de ramas](docs/BRANCHING.md) para crear ramas, integrar PRs y promover cambios. Para configurar Netlify, comprobar el SHA publicado o recuperar un despliegue, consultar la [guía de operación y despliegue](docs/OPERACION_Y_DESPLIEGUE.md).
 
-Las [propuestas técnicas](docs/proposals/README.md) registran mejoras, informes de Radar, pruebas y decisiones aún no implementadas. No sustituyen la documentación operativa.
+Las [propuestas técnicas](docs/proposals/README.md) registran mejoras, informes de Radar, pruebas y decisiones aún no implementadas. No sustituyen la documentación operativa. Para inventariar, evaluar, implementar o verificar propuestas con un agente CLI, seguir [AGENTS.md](AGENTS.md) y la skill local [proposal-workflow](.agents/skills/proposal-workflow/SKILL.md).
 
 ## Formulario de contacto (EmailJS)
 

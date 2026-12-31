@@ -16,9 +16,10 @@ El flujo Git, los nombres de rama, los checks requeridos y la recuperación de l
 
 | Archivo | Decisión |
 | --- | --- |
-| `.github/workflows/ci-portfolio.yml` | Ejecutar calidad y la matriz de política en PR y push a ambas ramas. Las acciones externas se fijan a commits y el token solo puede leer el contenido. |
+| `.github/workflows/ci-portfolio.yml` | Ejecutar calidad, la matriz de política y las comprobaciones de propuestas en PR y push a ambas ramas. Las acciones externas se fijan a commits y el token solo puede leer el contenido. |
 | `.github/workflows/branch-policy.yml` | Validación de origen y nombre; consultar la [transición del workflow](BRANCHING.md#transición-del-workflow) antes de promoverlo. |
 | `scripts/test-branch-policy.mjs` | Probar el shell exacto de ambos validadores y su separación por rama base. |
+| `scripts/test-proposal-metadata.mjs` | Validar el contrato de metadatos, el índice y el empaquetado de `proposal-workflow`, sin modificar propuestas. |
 | `scripts/write-public-config.mjs` | Escribir `assets/config/public-config.json` desde `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` después de cada build (`postbuild`). Rechaza claves secret o service_role. |
 | `netlify.toml` | Versionar comando y carpeta de publicación, instalar desde `bun.lock` sin modificarlo y alinear runtimes con CI, y reescribir las rutas de la SPA a `index.html`. No configura el enlace Git, dominios ni secretos. |
 | `docs/BRANCHING.md` | Fuente de verdad para el flujo Git y la política de ramas. |
@@ -33,6 +34,7 @@ Desde la raíz del repositorio, usar Node.js 22 y Bun 1.5.0 como en CI:
 
 ```sh
 bun install --frozen-lockfile
+bun run scripts/test-proposal-metadata.mjs
 bun run lint
 bun run test --ci --runInBand
 bun run build --configuration production
