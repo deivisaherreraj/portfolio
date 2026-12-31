@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 
 const workflow = Bun.YAML.parse(await Bun.file(
-  new URL("../.github/workflows/origen-promocion.yml", import.meta.url)
+  new URL("../.github/workflows/branch-policy.yml", import.meta.url)
 ).text());
 const { validate: job } = workflow.jobs;
 const [prod, dev] = job.steps;
